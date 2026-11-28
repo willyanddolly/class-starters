@@ -1,0 +1,10 @@
+{
+  "name": "small-bird",
+  "about": "A quick, cheerful bird. High and fast. Made up for this kit.",
+  "voice": "af_nova",
+  "speed": 1.1,
+  "blend": {"voice": "af_heart", "weight": 0.4},
+  "pitch": 5,
+  "seed": 3,
+  "golden": "Hello! I'm a very small bird, and I have big news."
+}

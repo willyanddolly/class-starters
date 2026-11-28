@@ -1,0 +1,37 @@
+frames/
+*.png
+*.mp4
+*.wav
+.venv/
+__pycache__/
+act/blink/
+act/wave/
+act/hop/
+act2/ease/
+act2/lag/
+act2/straight/
+act2/stage.svg
+act2/push.svg
+act2/appeal.svg
+punch/turnaround.svg
+web/.venv/
+web/build/
+web/out/
+web/node_modules/
+web/package.json
+web/package-lock.json
+3d/build/
+3d/out/
+3d/node_modules/
+music/.venv/
+music/build/
+music/out/
+flat3d/out/
+flat3d/build/
+flat3d/mine.json
+
+# releases: built by tools/release.sh, uploaded by hand, never committed
+dist/
+
+# signing keys: only the public key belongs here (minisign.pub); the secret key lives in ~/.minisign
+*.key

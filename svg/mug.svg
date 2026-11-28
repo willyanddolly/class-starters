@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="-80 -150 160 160">
+  <path d="M-50,-90 L50,-90 L42,0 L-42,0 Z"
+        fill="teal" stroke="black" stroke-width="5"/>
+  <path d="M50,-72 C 82,-72 82,-24 46,-24"
+        fill="none" stroke="black" stroke-width="8"/>
+  <path d="M-20,-104 C -32,-118 -8,-128 -20,-144
+           M10,-104 C -2,-118 22,-128 10,-144"
+        fill="none" stroke="gray" stroke-width="4"/>
+</svg>

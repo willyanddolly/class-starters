@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="-80 -80 160 160">
+  <circle r="40" fill="lightblue">
+    <animate attributeName="r"
+      values="40;70;40" dur="2s"
+      repeatCount="indefinite"/>
+  </circle>
+</svg>

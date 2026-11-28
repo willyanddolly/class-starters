@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+beat.html: a character bounces on every beat. The beat times are a list of seconds.
+  The same render(t) idea as hop.html: no clock, no randomness, so every capture comes out the same.
+Make the video, with the little jingle under it (make it first: python3 make_jingle.py):
+  python3 capture.py beat.html --seconds 8 --fps 30 --audio jingle.wav
+The code is in beat.js, next to this file. BEATS (at the top of beat.js) is a copy of beats.json (a page opened from a file can't always read other files, so the
+numbers live right here). Change a time, run again, and the bounce moves with it.
+-->
+<html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><title>beat</title>
+<style>
+  html, body { margin: 0; background: #222; }
+  /* The stage is 1920x1080. capture.py screenshots exactly this element. */
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff8e7; }
+  #floor { position: absolute; left: 0; width: 1920px; height: 6px; background: #1E1B18; }
+  #shadow { position: absolute; width: 360px; height: 36px; margin-left: -180px; border-radius: 50%; background: #1E1B18; }
+  #bugbox { position: absolute; }   /* size and place are set by setup() from the character's own numbers */
+  #bugbox svg { display: block; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="floor"></div>
+  <div id="shadow"></div>
+  <div id="bugbox"></div>
+</div>
+<!-- The characters. CHARACTER (at the top of beat.js) picks which one shows.
+     To use your own: paste your SVG into the "mine" box (the empty one near the bottom of this file) and set CHARACTER = "mine" in beat.js.
+     Run  python3 ../tools/check-svg.py yours.svg  first if it came from anywhere else. -->
+<template id="doodlebug">
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="575" viewBox="0 0 900 1150" data-ground="553,1092">
+<!-- The doodle-bug (from a marker sketch by a human; polished in the Punch It Up session). Every part that moves is a <g>
+     with an id and a pivot: the point it turns on. Parts inside "head" turn with the head. Hidden versions named
+     "part@key" are other faces: rig.pose(keys={"mouth": "o"}). To make your own character, keep these ids. -->
+<g id="legs"><path d="M508,1044 L 352,990 L 330,1088" fill="none" stroke="#1E1B18" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M638,1025 L 752,984 L 776,1088" fill="none" stroke="#1E1B18" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="352" cy="990" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="8"/><circle cx="752" cy="984" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="8"/></g>
+<g id="foot-left" data-pivot="330,1088"><path d="M330,1088 L 284,1090 M290,1090 l -12,-8 M290,1090 l -14,6" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="foot-right" data-pivot="776,1088"><path d="M776,1088 L 822,1090 M816,1090 l 12,-8 M816,1090 l 14,6" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="arm-right" data-pivot="486,650"><path d="M486,650 Q 480,710 486,770" fill="none" stroke="#1E1B18" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M486,650 Q 480,710 486,770" fill="none" stroke="#86B83A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="451" cy="793" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="4"/><circle cx="416" cy="793" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="4"/><circle cx="382" cy="793" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="4"/><path d="M486,770 Q 399,750 312,768" fill="none" stroke="#1E1B18" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M486,770 Q 399,750 312,768" fill="none" stroke="#86B83A" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M312,768 Q 352,856 392,826" fill="none" stroke="#1E1B18" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M312,768 Q 352,856 392,826" fill="none" stroke="#86B83A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M392,826 q 18,-4 22,-24" fill="none" stroke="#1E1B18" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="486" cy="770" r="18" fill="#86B83A" stroke="#1E1B18" stroke-width="10"/><circle cx="312" cy="768" r="20" fill="#86B83A" stroke="#1E1B18" stroke-width="10"/></g>
+<g id="body"><ellipse cx="548" cy="895" rx="122" ry="168" transform="rotate(-12 548 895)" fill="#C2DC7C" stroke="#1E1B18" stroke-width="10"/><path d="M440,860 C 500,830 600,820 660,850" fill="none" stroke="#86B83A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M436,950 C 500,925 600,915 662,945" fill="none" stroke="#86B83A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="505" cy="738" rx="34" ry="26" transform="rotate(-35 505 738)" fill="#86B83A" stroke="#1E1B18" stroke-width="10"/><ellipse cx="430" cy="635" rx="78" ry="100" transform="rotate(-38 430 635)" fill="#86B83A" stroke="#1E1B18" stroke-width="10"/></g>
+<g id="neck" data-neck="430,620,363,520"><ellipse cx="360" cy="548" rx="34" ry="24" transform="rotate(-30 360 548)" fill="#86B83A" stroke="#1E1B18" stroke-width="10"/></g>
+<g id="head" data-pivot="370,500">
+ <g id="antenna-left" data-pivot="282,300"><path d="M282,300 C 270,230 262,160 255,120 C 245,60 205,30 185,60 C 170,90 195,125 222,118 C 238,112 236,90 222,88" fill="none" stroke="#1E1B18" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g id="antenna-right" data-pivot="292,300"><path d="M292,300 C 300,200 310,90 345,25 C 365,0 392,40 382,100 C 375,140 350,160 345,130 C 342,115 350,105 360,108" fill="none" stroke="#1E1B18" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g id="face"><path d="M300,225 C 360,250 420,330 416,420 C 414,520 376,640 312,694 C 292,708 272,714 252,714 C 172,704 146,628 148,548 C 149,505 150,470 152,440 C 158,340 230,262 300,225 Z" fill="#86B83A" stroke="#1E1B18" stroke-width="10" stroke-linejoin="round"/></g>
+ <g id="mouth"><path d="M-60.0,-12.0 Q0.0,44.0 60.0,-12.0 Q0.0,20.0 -60.0,-12.0 Z" transform="translate(262,622)" fill="#1E1B18" stroke="#1E1B18" stroke-width="8" stroke-linejoin="round"/></g>
+ <g id="mouth@o" display="none"><path d="M-48.0,0.0 Q0.0,-124.0 48.0,0.0 Q0.0,124.0 -48.0,0.0 Z" transform="translate(262,622)" fill="#1E1B18" stroke="#1E1B18" stroke-width="8" stroke-linejoin="round"/></g>
+ <g id="mouth@grin" display="none"><path d="M-78.0,-20.0 Q0.0,88.0 78.0,-20.0 Q0.0,-6.0 -78.0,-20.0 Z" transform="translate(262,622)" fill="#1E1B18" stroke="#1E1B18" stroke-width="8" stroke-linejoin="round"/></g>
+ <g id="mouth@frown" display="none"><path d="M-58.0,30.0 Q0.0,-32.0 58.0,30.0 Q0.0,-16.0 -58.0,30.0 Z" transform="translate(262,622)" fill="#1E1B18" stroke="#1E1B18" stroke-width="8" stroke-linejoin="round"/></g>
+ <g id="eye-left" data-pivot="215,420"><ellipse cx="215" cy="420" rx="8" ry="46" fill="#1E1B18"/></g>
+ <g id="eye-left@pop" display="none"><ellipse cx="215" cy="420" rx="48" ry="55" fill="#FFFFFF" stroke="#1E1B18" stroke-width="10"/><circle cx="215" cy="420" r="10" fill="#1E1B18"/></g>
+ <g id="eye-right" data-pivot="340,410"><ellipse cx="340" cy="410" rx="8" ry="46" fill="#1E1B18"/></g>
+ <g id="eye-right@pop" display="none"><ellipse cx="340" cy="410" rx="48" ry="55" fill="#FFFFFF" stroke="#1E1B18" stroke-width="10"/><circle cx="340" cy="410" r="10" fill="#1E1B18"/></g>
+ <g id="brow-left" data-pivot="285,330"><path d="M152,178 C 200,175 245,240 285,330" fill="none" stroke="#1E1B18" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g id="brow-right" data-pivot="300,330"><path d="M432,180 C 395,155 350,190 300,330" fill="none" stroke="#1E1B18" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<g id="arm-left" data-pivot="440,620"><path d="M440,620 Q 434,710 432,800" fill="none" stroke="#1E1B18" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M440,620 Q 434,710 432,800" fill="none" stroke="#86B83A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="393" cy="824" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="4"/><circle cx="354" cy="824" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="4"/><circle cx="316" cy="824" r="10" fill="#86B83A" stroke="#1E1B18" stroke-width="4"/><path d="M432,800 Q 335,782 238,800" fill="none" stroke="#1E1B18" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M432,800 Q 335,782 238,800" fill="none" stroke="#86B83A" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M238,800 Q 280,892 322,862" fill="none" stroke="#1E1B18" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M238,800 Q 280,892 322,862" fill="none" stroke="#86B83A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M322,862 q 18,-4 22,-24" fill="none" stroke="#1E1B18" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="432" cy="800" r="18" fill="#86B83A" stroke="#1E1B18" stroke-width="10"/><circle cx="238" cy="800" r="20" fill="#86B83A" stroke="#1E1B18" stroke-width="10"/></g>
+</svg>
+</template>
+<template id="ghost">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="60 140 640 480" data-ground="340,532" data-scale="0.4">
+<!-- A hump and two dots (sketch: a human). It has no head, arms or antennae, and every script still runs: -->
+<!-- a script skips any part your character doesn't have. -->
+<g id="body"><path d="M95,532 C 160,400 262,212 440,180 C 540,170 588,222 582,300 C 576,380 552,460 568,532 Z" fill="#F4F1EA" stroke="#1E1B18" stroke-width="16" stroke-linejoin="round"/></g>
+<g id="tail" data-pivot="566,532"><path d="M566,532 Q 612,572 670,608" fill="none" stroke="#1E1B18" stroke-width="14" stroke-linecap="round"/></g>
+<g id="eye-left" data-pivot="355,306"><ellipse cx="355" cy="306" rx="12" ry="17" fill="#1E1B18"/></g>
+<g id="eye-right" data-pivot="447,310"><ellipse cx="447" cy="310" rx="12" ry="17" fill="#1E1B18"/></g>
+</svg>
+</template>
+<template id="mine">
+<!-- paste your SVG here, then set CHARACTER = "mine" at the top of beat.js.
+     Check it first, every time: python3 ../tools/check-svg.py yours.svg (the page is one layer of care; you are in charge of your computer). -->
+</template>
+<script src="beat.js"></script>
+</body></html>

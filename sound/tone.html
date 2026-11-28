@@ -1,0 +1,11 @@
+<button onclick="
+  const a = new AudioContext();
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.frequency.value = 440;
+  g.gain.setValueAtTime(0, a.currentTime);
+  g.gain.linearRampToValueAtTime(1, a.currentTime + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.6);
+  o.connect(g).connect(a.destination);
+  o.start(); o.stop(a.currentTime + 0.6);
+">Play</button>

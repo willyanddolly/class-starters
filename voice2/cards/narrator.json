@@ -1,0 +1,10 @@
+{
+  "name": "narrator",
+  "about": "A calm storyteller. Warm, a little slow. Made up for this kit.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "blend": {"voice": "am_michael", "weight": 0.25},
+  "pitch": -1,
+  "seed": 7,
+  "golden": "Once upon a time, a small bird sat on a very large hat."
+}

