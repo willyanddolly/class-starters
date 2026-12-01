@@ -11,6 +11,8 @@ Our flat drawings, given real thickness like a cookie cut from dough, painted on
 | `turntable.py` | Import, thickness, painted back, lights, camera, turntable. **Settings are at the top** (`THICKNESS`, `TURN_DEGREES`, `ENGINE`, `SAMPLES`, `SEED`, `RESOLUTION`, `PAINTED_BACK`, `SIDE_COLOR`, `TUBE_ROUNDNESS`). Read the comment block first. |
 | `hop.py` | The hop and the float. **Its settings are at the top** (`HOP_HEIGHT`, `SQUASH`, `ANTENNA_LAG`, `ARM_RAISE`, `ARM_WAVE`, `TONGUE`, `CAMERA_MOVE`, `THICKNESS`, `ENGINE`, `SAMPLES`, `SEED`, `RESOLUTION`, `SECONDS`, `FPS`, and a few more). |
 | `AGENTS.md` | Rules for an AI helper working with you here. |
+| `doodlebug.svg`, `ghost.svg`, `pumpkin.svg` | The three drawings to try. |
+| `check-svg.py` | The SVG checker. (In the video they were in the `act`, `act2` and `tools` folders; now they're here, so this folder works on its own.) |
 
 It uses `doodlebug.svg`, `ghost.svg` and `pumpkin.svg` (copies of the ones in the act classes, so this folder works on its own), or any SVG of your own. Your SVG's groups (`<g id="...">`) matter a little: parts called `eye...`, `mouth...` and `brow...` are the "face" (left off the painted back), and parts called `antenna...`, `tail...` or `stem...` trail behind in the hop. Parts called `arm...` swing at the shoulder (the group's `data-pivot`, or its first point).
 
@@ -86,6 +88,7 @@ On our laptop (16 threads, no graphics card needed), with the default `BLENDER_E
 - **What carries over from the SVG.** Fills become colored slabs; outlines (strokes) become a dark rim; thin open lines become round tubes (a thick dark stroke with a colored one on top becomes one tube, colored in the middle and dark at the edges). Gradients, opacity and hidden parts (`display="none"`) are not carried over.
 - **The back.** It is the same drawing seen from behind, without the face. It is built from thin copies of each shape; from the side you can see the layers as small steps.
 - **The hop.** Look for the squash before take-off, the stretch as it leaves, the soft shadow shrinking and returning, the squash on landing and the small wobble, and the antennae swinging a moment late. If the head or antennae touch the top of the picture, lower `HOP_HEIGHT`.
+- **Traced from paper?** Anything the color of the paper becomes a hole, and a cookie cutter cuts it right through: you'll see the background through the slab. Fill those parts in before you trace. A gap you drew closed stays solid, and thin lines vanish when it's shrunk. The Shapes That Remember class's `svg/` folder shows how to trace, and how to get the tracer's file past the checker.
 - **An SVG from outside is a program until checked.** Before you use one you didn't draw (including one a helper or a website made), run `python3 check-svg.py their-file.svg`. That is one layer of care, not a promise: you are in charge of your computer.
 - **Same picture twice?** On our computer, rendering the first 10 frames of the doodle-bug hop twice with EEVEE gave identical decoded frames (10 of 10). In an earlier test of the turntable, EEVEE gave identical pictures in 9 of 10 frames and one frame differed. So videos you make yourself may differ a little from run to run, and from computer to computer; we make no promise.
 
@@ -95,4 +98,4 @@ We used **Blender** (rendering and the SVG importer) and **ffmpeg** (joining fra
 - Rendering: **Blender** has two engines (EEVEE, Cycles). **LuxCoreRender** is another free renderer.
 - Animation without code: Blender's own timeline and keyframes (this kit sets the pose in code instead, one frame at a time, so a whole move is a few numbers).
 - Video: **ffmpeg**, or **Blender's own video output** (set the output format to FFmpeg video).
-- Prefer to stay in a browser? `../3d/` does a paper cut-out on a stage with Three.js, and `../web/hop.js` is the flat 2D version of this hop.
+- Prefer to stay in a browser? The Paper Stage class (the `3d/` folder) does a paper cut-out on a stage with Three.js, and The Page That Draws Itself (`web/`) has the flat 2D version of this hop.

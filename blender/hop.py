@@ -17,7 +17,7 @@ Other things you can add after the dashes (each one overrides the setting of the
     --still build/one.png --at 1.5     render ONE picture, 1.5 seconds into the move
     --first 10                 render only the first 10 frames (quick test)
 
-The idea of the hop is the same as the flat one in ../web/hop.js: squash down first (anticipation),
+The idea of the hop is the same as the flat one in the web class's hop.js: squash down first (anticipation),
 stretch as it takes off, a smooth arc, squash on landing, a wobble, then rest. Squash and stretch
 keep the volume about the same: taller means thinner, shorter means wider.
 """
