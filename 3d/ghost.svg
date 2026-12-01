@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="60 140 640 480" data-ground="340,532" data-scale="0.4">
+<!-- A hump and two dots (sketch: a human). It has no head, arms or antennae, and every script still runs: -->
+<!-- a script skips any part your character doesn't have. -->
+<g id="body"><path d="M95,532 C 160,400 262,212 440,180 C 540,170 588,222 582,300 C 576,380 552,460 568,532 Z" fill="#F4F1EA" stroke="#1E1B18" stroke-width="16" stroke-linejoin="round"/></g>
+<g id="tail" data-pivot="566,532"><path d="M566,532 Q 612,572 670,608" fill="none" stroke="#1E1B18" stroke-width="14" stroke-linecap="round"/></g>
+<g id="eye-left" data-pivot="355,306"><ellipse cx="355" cy="306" rx="12" ry="17" fill="#1E1B18"/></g>
+<g id="eye-right" data-pivot="447,310"><ellipse cx="447" cy="310" rx="12" ry="17" fill="#1E1B18"/></g>
+</svg>

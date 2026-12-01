@@ -1,7 +1,7 @@
 # embed.py: put an SVG into skins.js (the stage's picture list) as a data URL, so the page needs no other files.
-# Run:  python3 embed.py doodlebug ../punch/after.svg     (name, then the svg file)
+# Run:  python3 embed.py doodlebug ghost.svg     (name, then the svg file)
 # The name is what CHARACTERS in stage.js calls "skin". A new name gets added; an old one is replaced.
-# The SVG needs a viewBox and data-ground="x,y" (between the feet) on its <svg> line, like the ones in ../act2/.
+# The SVG needs a viewBox and data-ground="x,y" (between the feet) on its <svg> line, like doodlebug.svg and ghost.svg here.
 # Check an SVG that came from anywhere else first:  python3 check-svg.py yours.svg
 import base64, json, pathlib, re, sys
 if len(sys.argv) != 3:

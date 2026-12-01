@@ -1,6 +1,13 @@
 # AGENTS.md: 3d
 
-Read `../AGENTS.md` first.
+Read `../AGENTS.md` first, if it's there. If this folder came on its own, these are the rules from it that matter here:
+- **Ask instead of assuming.** They may never have opened a terminal. One step at a time, in plain words.
+- **Don't play or open things for them.** Give the path and let them open it.
+- **Keep it on their computer.** Don't upload, publish or push anything unless they ask for that exact thing.
+- **Never use `sudo`,** and never turn the browser's sandbox off. Install only the setup lines in the web class's README, at the versions shown.
+- **SVG from outside is a program until checked.** Run `python3 check-svg.py FILE` on any SVG they didn't draw themselves, every time; it's one layer of care, not a promise.
+- **Their work is theirs.** Never redraw something they made unless they ask.
+This folder is part two of the web class (`../web/`): it uses that folder's Python setup.
 
 ## Skills (one per step, in `skills/`)
 `first-stage` · `your-drawing-on-stage` · `bring-it-to-life` · `flat-to-stage` · `check-the-stage` · `into-your-video`. Each is a short SKILL.md any helper can read; the walk-through below is the same steps in order.

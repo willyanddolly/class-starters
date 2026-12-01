@@ -67,7 +67,7 @@ else echo "music: playwright not installed here, capture skipped (see music/READ
 echo "== 3d"; cd 3d; python3 ../tools/check-svg.py ../act2/doodlebug.svg ../act2/ghost.svg
 grep -q "window.render" stage.js && grep -q "window.render" switch.js && test -f vendor/three/three.module.js && python3 -m py_compile capture.py embed.py stills.py && echo "3d: pages define render(t), Three.js vendored"
 grep -q SWITCH_AT switch.js && grep -q CAMERA_ORBIT stage.js && grep -q LIGHT_ANGLE stage.js && grep -q WOBBLE stage.js && echo "3d: settings present"
-python3 embed.py doodlebug ../act2/doodlebug.svg >/dev/null && echo "3d: embed.py runs"
+python3 embed.py doodlebug doodlebug.svg >/dev/null && echo "3d: embed.py runs"
 # the web kit's .venv holds playwright (a copied .venv has the wrong paths, so use the original one if it exists)
 PY=python3; [[ -x "$KIT/web/.venv/bin/python" ]] && PY="$KIT/web/.venv/bin/python"
 if $PY -c "import playwright" 2>/dev/null; then CH=$(command -v chromium || true)
@@ -88,8 +88,8 @@ if $PY -c "import playwright" 2>/dev/null; then CH=$(command -v chromium || true
 else echo "flat3d: playwright not installed here, capture skipped"; fi; cd ..
 echo "== copies that let a folder stand alone"
 for d in svg act2 punch web 3d flat3d blender; do cmp -s tools/check-svg.py $d/check-svg.py || { echo "FAIL: $d/check-svg.py differs from tools/check-svg.py"; exit 1; }; done
-cmp -s svg/yours.svg flat3d/yours.svg && cmp -s act2/doodlebug.svg blender/doodlebug.svg && cmp -s act2/ghost.svg blender/ghost.svg && cmp -s act/pumpkin.svg blender/pumpkin.svg || { echo "FAIL: a copied drawing differs from its original"; exit 1; }
-echo "copies: the checker in 7 folders and the drawings in flat3d and blender match their originals"
+cmp -s svg/yours.svg flat3d/yours.svg && cmp -s act2/doodlebug.svg blender/doodlebug.svg && cmp -s act2/doodlebug.svg 3d/doodlebug.svg && cmp -s act2/ghost.svg 3d/ghost.svg && cmp -s act2/ghost.svg blender/ghost.svg && cmp -s act/pumpkin.svg blender/pumpkin.svg || { echo "FAIL: a copied drawing differs from its original"; exit 1; }
+echo "copies: the checker in 7 folders and the drawings in flat3d, blender and 3d match their originals"
 echo "== svg checker"
 # every SVG in the kit (and every one the steps above wrote) must PASS
 python3 tools/check-svg.py $(find . -name '*.svg' -not -path './node_modules/*' -not -path '*/node_modules/*' -not -path '*/.venv/*' -not -path '*/frames/*' -not -path './act/blink/*' -not -path './act/wave/*' -not -path './act/hop/*' -not -path './act2/ease/*' -not -path './act2/lag/*' -not -path './act2/straight/*' -not -path '*/build/*' -not -path './tools/bad-svgs/*') | grep -v ': ok, only plain' || true
