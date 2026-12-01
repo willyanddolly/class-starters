@@ -38,6 +38,8 @@ for s in ease lag straight; do python3 $s.py
   d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $s.mp4); echo "act2: $s.mp4 ${d}s"; done
 sed -i 's/CHARACTER = "doodlebug.svg"/CHARACTER = "ghost.svg"/' look.py; python3 sheet.py; python3 ease.py; echo "act2: ghost swap runs"; cd ..
 echo "== punch"; cd punch; python3 ../tools/check-svg.py before.svg after.svg after-front.svg after-back.svg
+out=$(python3 facing.py); [[ "$out" == *"pages 45-59 (0.5 s): moves left, faces right"* && "$out" == *"1 stretch"* ]] || { echo "FAIL: facing.py: $out"; exit 1; }
+sed 's/^OK = \[(90, 104)\]/OK = []/' facing.py > facing-none.py; python3 facing-none.py | grep -q "2 stretch" && rm facing-none.py && echo "punch: facing.py finds the late turn, and the moonwalk only when it isn't OK"
 python3 turnaround.py; python3 ../tools/check-svg.py turnaround.svg; sed -i 's/^NAME = "after"/NAME = "before"/' turnaround.py; python3 turnaround.py; cd ..
 echo "== web"; cd web; python3 ../tools/check-svg.py ../act2/ghost.svg ../act2/doodlebug.svg
 python3 make_jingle.py >/dev/null; python3 -c "import json; b=json.load(open('beats.json')); assert len(b)==16 and b[1]==0.5"

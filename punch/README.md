@@ -10,6 +10,7 @@ How the doodle-bug went from a marker sketch to a finished character, one reques
 | `after.svg` | After: an ant's body, a mantis's arms, tiny feet, one green, one line. (The same file as `act2/doodlebug.svg`.) |
 | `after-front.svg`, `after-back.svg` | The same character from the front and from behind. |
 | `turnaround.py` | Check every side in one picture: every view you have, plus each one filled black. |
+| `facing.py` + `walk.csv` | Check it moves the way it faces: finds every stretch where it slides backwards. |
 
 ## Run it
 Needs Python 3 and nothing else. To look at the result, any browser or picture viewer opens `.svg`.
@@ -19,6 +20,18 @@ python3 turnaround.py
 ```
 
 Then open `turnaround.svg`. Set `NAME = "before"` at the top and run it again: the before has only one side, because nobody drew the others. That's what the punch-up checked.
+
+## Check it moves the way it faces
+A character walking left while it still faces right looks like it's sliding backwards. It's easy to miss by eye, so let a script look.
+
+```
+python3 facing.py
+```
+
+`walk.csv` is a made-up walk, one row per page: where the character is (`x`) and which way it faces. The script prints `pages 45-59 (0.5 s): moves left, faces right`: the character turned around too late. Pages 90-104 back up on purpose (a moonwalk), so they're listed in `OK` at the top of `facing.py` and don't count.
+
+- **Try it:** set `OK = []` and run it again. Now the moonwalk shows up too. A good check lets you say "that one's on purpose".
+- **Yours:** if a script moves your character, have it write the same three columns (`page,x,faces`) to `yours.csv`, then `python3 facing.py yours.csv`. Animating by hand? Write down a row for every few pages; it still finds the long slides.
 
 ## Make it yours
 1. Put your character here as `yours.svg`. Draw its front and back as `yours-front.svg` and `yours-back.svg`, or ask a helper to.
