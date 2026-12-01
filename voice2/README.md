@@ -172,4 +172,4 @@ $ python3 sounds.py "Mm-hm. Shh. Yep! Quiet!"
 **Others that do the same job (free):** Piper (a free speech engine; each voice has its own license, so check the one you pick), espeak-ng (free, very small, and robotic), and your own voice with a recorder (Audacity, or a phone).
 
 ## Make it count
-*Rough is fine. Careless isn't.* Your own voice is something only you can add. Make a lot of takes; share the one you'd stand behind.
+*Rough is fine. Make it with care.* Your own voice is something only you can add. Make a lot of takes; share the one you'd stand behind.

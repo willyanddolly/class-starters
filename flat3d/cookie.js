@@ -1,7 +1,7 @@
 // flat3d/cookie.js: your own drawing, made thick like a cookie cut from dough, turning so you can see every side.
 // It reads mine.json, which cookie.py writes from your SVG (after the SVG checker passes it). It never reads the SVG.
-//   python3 cookie.py ../svg/yours.svg
-//   ../web/.venv/bin/python capture.py cookie.html --seconds 6 --chromium /usr/bin/chromium     -> out/cookie.mp4
+//   python3 cookie.py yours.svg
+//   .venv/bin/python capture.py cookie.html --seconds 6 --chromium /usr/bin/chromium     -> out/cookie.mp4
 // How thick the cookie is, how round its edge, how thick the face pieces are: the numbers at the top of cookie3d.js.
 import * as THREE from "./vendor/three/three.module.js";
 import { toon } from "./chars.js";

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check-svg.py: is this SVG safe to open or paste?
 
-Usage: python3 tools/check-svg.py FILE.svg [MORE.svg ...]
+Usage: python3 check-svg.py FILE.svg [MORE.svg ...]
 
 An SVG is text, and that text can carry a program. This checker works like a
 guest list: it only lets through plain shapes and text (circles, paths, text,

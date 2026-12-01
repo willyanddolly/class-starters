@@ -2,7 +2,7 @@
 # Run:  python3 embed.py doodlebug ../punch/after.svg     (name, then the svg file)
 # The name is what CHARACTERS in stage.js calls "skin". A new name gets added; an old one is replaced.
 # The SVG needs a viewBox and data-ground="x,y" (between the feet) on its <svg> line, like the ones in ../act2/.
-# Check an SVG that came from anywhere else first:  python3 ../tools/check-svg.py yours.svg
+# Check an SVG that came from anywhere else first:  python3 check-svg.py yours.svg
 import base64, json, pathlib, re, sys
 if len(sys.argv) != 3:
     sys.exit("Usage: python3 embed.py NAME FILE.svg")

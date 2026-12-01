@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="-80 -160 160 170">
+  <path d="M0,-130 C 60,-132 76,-90 72,-56
+           C 68,-14 40,0 0,0
+           C -40,0 -68,-14 -72,-56
+           C -76,-90 -60,-132 0,-130 Z"
+        fill="orange" stroke="black" stroke-width="4"/>
+  <path d="M-48,-122 C -66,-90 -66,-40 -48,-8
+           M48,-122 C 66,-90 66,-40 48,-8"
+        fill="none" stroke="sienna" stroke-width="2"/>
+  <path d="M-4,-128 Q -8,-150 8,-156"
+        fill="none" stroke="green" stroke-width="8"/>
+  <path d="M-40,-80 L-26,-100 L-12,-80 Z
+           M12,-80 L26,-100 L40,-80 Z
+           M-42,-48 Q 0,-10 42,-48 Q 0,-34 -42,-48 Z"
+        fill="gold" stroke="black" stroke-width="3"/>
+</svg>

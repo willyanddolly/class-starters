@@ -36,7 +36,7 @@ Put `lag` or `straight` where it says `ease` for the other two videos. `sheet.py
 
    > Draw my character as an SVG for the act2 kit: a round green frog with long legs and a bow tie. Give every part that moves its own name and a pivot, like doodlebug.svg.
 
-   Look at what it drew. If it isn't quite yours, say what to change, one thing at a time. Run `python3 ../tools/check-svg.py yours.svg` before anything renders it.
+   Look at what it drew. If it isn't quite yours, say what to change, one thing at a time. Run `python3 check-svg.py yours.svg` before anything renders it.
 5. **Bring your own.** Draw your character as SVG (by hand in a text editor, in Inkscape, or trace a photo of your drawing). Then, like `doodlebug.svg`:
    - wrap each moving part in `<g id="...">` with `data-pivot="x,y"` where it bends;
    - put parts that move with the head *inside* `<g id="head">`;
@@ -61,4 +61,4 @@ These names are this kit's standard, not a rule. Other tools call them bones, la
 **Others that do the same job (free):** Inkscape (draw SVG and name its groups in the Objects panel); vtracer or potrace (trace a photo into SVG); Krita, Synfig, OpenToonz or Blender (bones and rigs with a timeline instead of a script).
 
 ## Make it count
-*Rough is fine. Careless isn't.* Watch it all the way through before you share it. Fix one thing you noticed.
+*Rough is fine. Make it with care.* Watch it all the way through before you share it. Fix one thing you noticed.

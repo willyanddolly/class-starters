@@ -6,10 +6,10 @@ read that file's top comment first. Everything happens on your own computer.
 
 HOW TO RUN (Blender is free; see README.md). Everything after the two dashes is for this script:
 
-    blender -b -P hop.py -- --svg ../act2/doodlebug.svg --out out/hop.mp4
+    blender -b -P hop.py -- --svg doodlebug.svg --out out/hop.mp4
 
 Other things you can add after the dashes (each one overrides the setting of the same name below):
-    --move float               a gentle float instead of a hop (try it on ../act2/ghost.svg)
+    --move float               a gentle float instead of a hop (try it on ghost.svg)
     --tongue true --tongue-at 3.25   a small green tongue pokes out for a blep (doodle-bug only)
     --arm-raise 110 (degrees)   --arm-wave true/false   --arm-lag 0.08
     --hop-height 0.35          --squash 0.3     --antenna-lag 0.12     --camera-move 10

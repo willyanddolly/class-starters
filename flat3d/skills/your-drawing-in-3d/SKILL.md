@@ -5,7 +5,7 @@ description: Turn the person's own SVG drawing into a thick 3D "cookie" characte
 
 # Your drawing in 3D
 
-1. **Whose drawing is it?** If they didn't draw it themselves (a helper, a website, a friend made it), it's a small program until it's checked. `cookie.py` runs `../tools/check-svg.py` first and stops if it refuses. **Never work around a refusal.** Say it's one layer of care, not a guarantee, and that they should only use files they trust.
+1. **Whose drawing is it?** If they didn't draw it themselves (a helper, a website, a friend made it), it's a small program until it's checked. `cookie.py` runs `check-svg.py` first and stops if it refuses. **Never work around a refusal.** Say it's one layer of care, not a guarantee, and that they should only use files they trust.
 2. `python3 cookie.py their-drawing.svg` → `mine.json` (numbers and colors only; `cookie3d.js` reads only this, never the SVG).
 3. **Read what it skipped** (arcs, text, gradients) and tell them; let them decide whether to redraw. Never redraw their art for them.
 4. One still of `cookie.html`, then a video if they like it.

@@ -4,8 +4,8 @@
 //   the pumpkin steps off it and puffs up round, and the page folds away (no leftover prop);
 //   a tally mark goes up on the wall on every count, timed to the singing; friends hop in for the chorus.
 // Record it with the song (2 minutes 43 seconds of video takes a while; take one still first):
-//   ../web/.venv/bin/python capture.py onemore.html --still 16 --chromium /usr/bin/chromium                          -> out/onemore-16s.png
-//   ../web/.venv/bin/python capture.py onemore.html --seconds 162.8 --audio the-song.mp3 --chromium /usr/bin/chromium  -> out/onemore.mp4
+//   .venv/bin/python capture.py onemore.html --still 16 --chromium /usr/bin/chromium                          -> out/onemore-16s.png
+//   .venv/bin/python capture.py onemore.html --seconds 162.8 --audio the-song.mp3 --chromium /usr/bin/chromium  -> out/onemore.mp4
 // Make it yours: swap STAR for another character (makeDoodlebug, makeGhost, or makeCookie for your own drawing), change the colors, the
 // camera stops in SHOTS, or the counts in COUNTS. Using your own song? Put its times in song.js.
 import * as THREE from "./vendor/three/three.module.js";

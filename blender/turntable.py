@@ -5,7 +5,7 @@ render it to a video. Everything happens on your own computer.
 HOW TO RUN (Blender is free; see README.md). Everything after the two dashes
 is for this script:
 
-    blender -b -P turntable.py -- --svg ../act2/doodlebug.svg --seconds 4 --fps 30 --out out/turntable.mp4
+    blender -b -P turntable.py -- --svg doodlebug.svg --seconds 4 --fps 30 --out out/turntable.mp4
 
 Other things you can add after the dashes:
     --still build/ghost.png    render ONE picture instead of a video
@@ -26,7 +26,7 @@ How it works, in order:
   5. Add a warm key light, a soft fill light, a gentle rim light, a curved backdrop and a camera.
   6. Spin it TURN_DEGREES over the shot, render the frames, join them with ffmpeg.
 
-Check an SVG that someone else made with  python3 ../tools/check-svg.py FILE  first.
+Check an SVG that someone else made with  python3 check-svg.py FILE  first.
 """
 
 import math
@@ -72,7 +72,7 @@ SHAPES = ("path", "ellipse", "circle", "rect", "polygon", "polyline", "line")
 def read_options(extra=None):
     """The options after the two dashes. `extra` lets another script (hop.py) add its own."""
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    opt = {"svg": os.path.join(HERE, "../act2/doodlebug.svg"), "seconds": 4.0, "fps": 30,
+    opt = {"svg": os.path.join(HERE, "doodlebug.svg"), "seconds": 4.0, "fps": 30,
            "out": os.path.join(HERE, "out/turntable.mp4"), "still": None, "angle": 25.0,
            "engine": ENGINE, "samples": SAMPLES, "res": RESOLUTION, "first": None, "denoise": DENOISE}
     opt.update(extra or {})

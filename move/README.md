@@ -29,4 +29,4 @@ Then open `flip.mp4`.
 **Others that do the same job (free):** Inkscape (can also export SVG to PNG); GStreamer, or a free video editor (Kdenlive, Shotcut, OpenShot, Blender) to put pages into a video.
 
 ## Make it count
-*Rough is fine. Careless isn't.* Watch it all the way through before you share it. Fix one thing you noticed.
+*Rough is fine. Make it with care.* Watch it all the way through before you share it. Fix one thing you noticed.

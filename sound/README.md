@@ -21,4 +21,4 @@ Nothing to install. Open `tone.html` in a web browser and click **Play**.
 **Others that do the same job (free):** Strudel (music in your browser), Sonic Pi (music from code), LMMS (make music), Audacity (record and edit), ffmpeg (mix, measure, convert).
 
 ## Make it count
-*Rough is fine. Careless isn't.* Listen all the way through before you share. Keep your speakers low the first time you try a new number.
+*Rough is fine. Make it with care.* Listen all the way through before you share. Keep your speakers low the first time you try a new number.

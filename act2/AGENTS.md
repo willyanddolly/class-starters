@@ -14,13 +14,13 @@ When they bring their own drawing:
 - Ask which parts should move and where each one bends. Don't guess the pivots: ask, then check by turning each part 30 degrees in a test picture.
 - Wrap each part in `<g id="..." data-pivot="x,y">` using the ids listed in the README. Put head parts inside `<g id="head">`.
 - Add `data-ground` (between the feet) and `data-scale` (so it's about 260 px tall in a 640×360 page) to the `<svg>` line.
-- Run `python3 ../tools/check-svg.py yours.svg` before anything renders it.
+- Run `python3 check-svg.py yours.svg` before anything renders it.
 
 ## If they describe a character instead of drawing one
 - Draw it as SVG with the kit's part names and pivots (see "Bring your own" in the README), the way `doodlebug.svg` is built.
 - Ask before guessing what each part looks like. Show it, then change one thing at a time.
 - Encourage them to try a rough sketch too: rough is fine.
-- Run `python3 ../tools/check-svg.py yours.svg` before anything renders it.
+- Run `python3 check-svg.py yours.svg` before anything renders it.
 
 ## Rules here
 - `ease/`, `lag/`, `straight/`, the `.mp4` files, `stage.svg`, `push.svg` and `appeal.svg` are outputs. Each script writes them again.

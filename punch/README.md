@@ -35,4 +35,4 @@ Then open `turnaround.svg`. Set `NAME = "before"` at the top and run it again: t
 **Others that do the same job (free):** Inkscape (draw and edit SVG by hand, with layers for each view); Krita (paint your turnaround sheet); a pencil and paper (draw the three views first, then trace them).
 
 ## Make it count
-*Rough is fine. Careless isn't.* Watch it all the way through before you share it. Fix one thing you noticed.
+*Rough is fine. Make it with care.* Watch it all the way through before you share it. Fix one thing you noticed.

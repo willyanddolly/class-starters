@@ -36,7 +36,13 @@ This is the kit for both "From Flat to 3D" classes: part one, "Your Character", 
 ## Set up (once)
 **New to the terminal?** The `start/` folder and its class, "First Steps", show how to open one, find a folder, and run a script.
 
-Do the setup in `../web/README.md` first: a Python `.venv` with Playwright, and ffmpeg. This folder reuses that `.venv`, so there's nothing to install here.
+Needs Python 3 and ffmpeg. In this folder:
+```
+python3 -m venv .venv
+.venv/bin/pip install playwright==1.65.2
+.venv/bin/playwright install chromium
+```
+The last line downloads a Chromium of about 150 MB. If you already have Chromium or Chrome installed, skip it and add `--chromium /usr/bin/chromium` (your path) to the run commands below, as they show. Already did the setup for the web class (`../web/`)? Then skip all three lines and type `../web/.venv/bin/python` wherever this page says `.venv/bin/python`.
 
 Type the lines exactly as written, and never use `sudo` for this. If it stops with "No usable sandbox", use your system's Chromium (`--chromium /usr/bin/chromium`). Never turn the sandbox off.
 
@@ -50,9 +56,9 @@ then open `http://127.0.0.1:8000/check.html` (or `hop.html`, `cookie.html`) in a
 
 ## Run it
 ```
-../web/.venv/bin/python capture.py hop.html --seconds 6 --chromium /usr/bin/chromium            # -> out/hop.mp4
-../web/.venv/bin/python capture.py hop.html --seconds 6 --clear --chromium /usr/bin/chromium    # -> out/hop.webm, see-through
-../web/.venv/bin/python capture.py check.html --still 2 --chromium /usr/bin/chromium            # -> out/check-2s.png, one picture
+.venv/bin/python capture.py hop.html --seconds 6 --chromium /usr/bin/chromium            # -> out/hop.mp4
+.venv/bin/python capture.py hop.html --seconds 6 --clear --chromium /usr/bin/chromium    # -> out/hop.webm, see-through
+.venv/bin/python capture.py check.html --still 2 --chromium /usr/bin/chromium            # -> out/check-2s.png, one picture
 ```
 Leave out `--chromium /usr/bin/chromium` if you installed Playwright's own browser.
 
@@ -61,22 +67,22 @@ Leave out `--chromium /usr/bin/chromium` if you installed Playwright's own brows
 ## Your own version of the video
 `onemore.html` runs everything on one clock, the song's times in `song.js`. Take one still first, then record it with the song:
 ```
-../web/.venv/bin/python capture.py onemore.html --still 16 --chromium /usr/bin/chromium
-../web/.venv/bin/python capture.py onemore.html --seconds 162.8 --audio the-song.mp3 --chromium /usr/bin/chromium
+.venv/bin/python capture.py onemore.html --still 16 --chromium /usr/bin/chromium
+.venv/bin/python capture.py onemore.html --seconds 162.8 --audio the-song.mp3 --chromium /usr/bin/chromium
 ```
 2 minutes 43 seconds of video took about 11 minutes to record on our computer. Change `STAR`, the colors, the camera stops in `SHOTS`, or the counts in `COUNTS`. Where to get the song file: to come (it isn't in the kit).
 
 - **Your own drawing as the star:** run `python3 cookie.py your-drawing.svg`, then set `STAR = makeCookie` in `onemore.js`.
 - **Just a piece** (the pop, for a title): `--start` and `--seconds` pick the part, and `--name` keeps it from replacing your whole video:
-  `../web/.venv/bin/python capture.py onemore.html --start 13.5 --seconds 6 --audio the-song.mp3 --name pop --chromium /usr/bin/chromium` -> `out/pop.mp4`
-- **Part one's mistakes, on purpose:** set `MISTAKE` near the top of `check.js` to `"nolight"` (the black screen), `"soft"` (dark and muddy, no outline) or `"nofill"` (shadows like black holes), and take one still at 0 to 3 seconds: `../web/.venv/bin/python capture.py check.html --still 1 --chromium /usr/bin/chromium`. Set it back to `""` after.
+  `.venv/bin/python capture.py onemore.html --start 13.5 --seconds 6 --audio the-song.mp3 --name pop --chromium /usr/bin/chromium` -> `out/pop.mp4`
+- **Part one's mistakes, on purpose:** set `MISTAKE` near the top of `check.js` to `"nolight"` (the black screen), `"soft"` (dark and muddy, no outline) or `"nofill"` (shadows like black holes), and take one still at 0 to 3 seconds: `.venv/bin/python capture.py check.html --still 1 --chromium /usr/bin/chromium`. Set it back to `""` after.
 - **Part two's mistakes, on purpose:** set `MISTAKE` near the top of `onemore.js` to `"wall"`, `"sunk"`, `"hidden"`, `"behind"` or `"leftover"`, take one still, and see what each looks like. Set it back to `""` after.
 
 ## Your own drawing
-1. Draw it as an SVG (Inkscape is free), or use `../svg/yours.svg` to try it out.
+1. Draw it as an SVG (Inkscape is free), or use `yours.svg` (in this folder) to try it out.
 2. If you didn't draw it yourself (a helper, a website, a friend), it's a small program until it's checked. `cookie.py` runs the kit's checker first and stops if the checker refuses it. That's one layer of care, not a guarantee. Only use files you trust.
-3. `python3 cookie.py ../svg/yours.svg` writes `mine.json`: just numbers and colors.
-4. Open `cookie.html` in the live preview, or record it: `../web/.venv/bin/python capture.py cookie.html --seconds 6 --chromium /usr/bin/chromium`.
+3. `python3 cookie.py yours.svg` writes `mine.json`: just numbers and colors.
+4. Open `cookie.html` in the live preview, or record it: `.venv/bin/python capture.py cookie.html --seconds 6 --chromium /usr/bin/chromium`.
 
 The first filled shape is the cookie's body. Shapes after it are thin pieces on the front (a face). Lines with no fill become tubes: on the front if they're mostly inside the body (a rib), through the middle if they stick out (a stem). `cookie.py` can't read arcs (the `A` command), text or gradients; it tells you what it skipped.
 
@@ -96,4 +102,4 @@ One honest note: for a single quick title, an editor's own 3D text is faster. Th
 **Others that do the same job (free):** Blender (its own class in this series, `../blender/`), Godot, A-Frame, Babylon.js.
 
 ## Make it count
-*Rough is fine. Careless isn't.* Stand up something only you would draw.
+*Rough is fine. Make it with care.* Stand up something only you would draw.

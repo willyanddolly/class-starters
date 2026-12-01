@@ -12,7 +12,7 @@ Our flat drawings, given real thickness like a cookie cut from dough, painted on
 | `hop.py` | The hop and the float. **Its settings are at the top** (`HOP_HEIGHT`, `SQUASH`, `ANTENNA_LAG`, `ARM_RAISE`, `ARM_WAVE`, `TONGUE`, `CAMERA_MOVE`, `THICKNESS`, `ENGINE`, `SAMPLES`, `SEED`, `RESOLUTION`, `SECONDS`, `FPS`, and a few more). |
 | `AGENTS.md` | Rules for an AI helper working with you here. |
 
-It uses `../act2/doodlebug.svg`, `../act2/ghost.svg` and `../act/pumpkin.svg`, or any SVG of your own. Your SVG's groups (`<g id="...">`) matter a little: parts called `eye...`, `mouth...` and `brow...` are the "face" (left off the painted back), and parts called `antenna...`, `tail...` or `stem...` trail behind in the hop. Parts called `arm...` swing at the shoulder (the group's `data-pivot`, or its first point).
+It uses `doodlebug.svg`, `ghost.svg` and `pumpkin.svg` (copies of the ones in the act classes, so this folder works on its own), or any SVG of your own. Your SVG's groups (`<g id="...">`) matter a little: parts called `eye...`, `mouth...` and `brow...` are the "face" (left off the painted back), and parts called `antenna...`, `tail...` or `stem...` trail behind in the hop. Parts called `arm...` swing at the shoulder (the group's `data-pivot`, or its first point).
 
 ## Set up (once)
 **New to the terminal?** The `start/` folder and its class, "First Steps", show how to open one, find your way to a folder, and run a script.
@@ -37,19 +37,19 @@ Nothing else is downloaded. The SVG importer is part of Blender. You're in charg
 The turntable:
 ```
 cd blender
-blender -b -P turntable.py -- --svg ../act2/doodlebug.svg --seconds 4 --fps 30 --out out/turntable.mp4
+blender -b -P turntable.py -- --svg doodlebug.svg --seconds 4 --fps 30 --out out/turntable.mp4
 ```
 The hop (and a float for the ghost, a small hop for the pumpkin):
 ```
-blender -b -P hop.py -- --svg ../act2/doodlebug.svg --tongue true --out out/hop.mp4
-blender -b -P hop.py -- --svg ../act2/ghost.svg --move float --seconds 3 --res 1280x720 --out out/ghost.mp4
-blender -b -P hop.py -- --svg ../act/pumpkin.svg --hop-height 0.35 --seconds 3 --res 1280x720 --out out/pumpkin.mp4
+blender -b -P hop.py -- --svg doodlebug.svg --tongue true --out out/hop.mp4
+blender -b -P hop.py -- --svg ghost.svg --move float --seconds 3 --res 1280x720 --out out/ghost.mp4
+blender -b -P hop.py -- --svg pumpkin.svg --hop-height 0.35 --seconds 3 --res 1280x720 --out out/pumpkin.mp4
 ```
 `-b` means "no window". Everything after the two dashes (`--`) goes to our script, and each option replaces the setting of the same name at the top of the file. The video lands in `out/`; the single frames are in `build/frames/`. Open the video yourself when it's done.
 
 For one quick picture instead of a video (good for trying settings):
 ```
-blender -b -P turntable.py -- --svg ../act2/ghost.svg --still build/ghost.png --angle 150 --res 960x540
+blender -b -P turntable.py -- --svg ghost.svg --still build/ghost.png --angle 150 --res 960x540
 blender -b -P hop.py -- --still build/one.png --at 1.4 --res 960x540
 ```
 `--angle 150` looks at the painted back. `--at 1.4` is 1.4 seconds into the hop.
@@ -79,14 +79,14 @@ On our laptop (16 threads, no graphics card needed), with the default `BLENDER_E
 7. **Other engine.** `ENGINE = "CYCLES"` with `SAMPLES = 16` and `RESOLUTION = (960, 540)` (compare the time and the soft shadow).
 8. **Same picture twice.** Change `SEED` and look for any difference (Cycles uses it; EEVEE barely).
 9. **Plain back.** In `turntable.py` set `PAINTED_BACK = False`: the back goes dark again.
-10. **Your own drawing.** `--svg your.svg`; name the groups `antenna-left`, `eye-left` and so on, as in `../act2/doodlebug.svg`.
+10. **Your own drawing.** `--svg your.svg`; name the groups `antenna-left`, `eye-left` and so on, as in `doodlebug.svg`.
 
 ## What to watch for
 - **Render time.** More pixels and more `SAMPLES` mean more time. Try small, quick settings first.
 - **What carries over from the SVG.** Fills become colored slabs; outlines (strokes) become a dark rim; thin open lines become round tubes (a thick dark stroke with a colored one on top becomes one tube, colored in the middle and dark at the edges). Gradients, opacity and hidden parts (`display="none"`) are not carried over.
 - **The back.** It is the same drawing seen from behind, without the face. It is built from thin copies of each shape; from the side you can see the layers as small steps.
 - **The hop.** Look for the squash before take-off, the stretch as it leaves, the soft shadow shrinking and returning, the squash on landing and the small wobble, and the antennae swinging a moment late. If the head or antennae touch the top of the picture, lower `HOP_HEIGHT`.
-- **An SVG from outside is a program until checked.** Before you use one you didn't draw (including one a helper or a website made), run `python3 ../tools/check-svg.py their-file.svg`. That is one layer of care, not a promise: you are in charge of your computer.
+- **An SVG from outside is a program until checked.** Before you use one you didn't draw (including one a helper or a website made), run `python3 check-svg.py their-file.svg`. That is one layer of care, not a promise: you are in charge of your computer.
 - **Same picture twice?** On our computer, rendering the first 10 frames of the doodle-bug hop twice with EEVEE gave identical decoded frames (10 of 10). In an earlier test of the turntable, EEVEE gave identical pictures in 9 of 10 frames and one frame differed. So videos you make yourself may differ a little from run to run, and from computer to computer; we make no promise.
 
 ## Free tools: what we used, and others

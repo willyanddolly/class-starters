@@ -14,7 +14,7 @@ Read `../AGENTS.md` first.
 ## Help me write a render(t) page for my character
 - Ask about their character first: which parts move, and where each one bends. Don't guess pivots.
 - The pages keep their code in `hop.js` / `beat.js` next to them, with the settings at the top; the .html has only the stage, the drawings and the `mine` box. The page is set up not to run inline scripts, so never put code in the .html. That is one layer of care, not the check: check any outside SVG first, every time, and remind them they are responsible for their own computer.
-- Start from `hop.html`. Paste their SVG into the `mine` box in `hop.html` and set `CHARACTER = "mine"` in `hop.js`. If you didn't draw it yourself, including one a helper or a website made, check it first, every time: `python3 ../tools/check-svg.py yours.svg`.
+- Start from `hop.html`. Paste their SVG into the `mine` box in `hop.html` and set `CHARACTER = "mine"` in `hop.js`. If you didn't draw it yourself, including one a helper or a website made, check it first, every time: `python3 check-svg.py yours.svg`.
 - Parts need `<g id="..." data-pivot="x,y">`; the `<svg>` line needs `data-ground="x,y"` (between the feet). Use the part names from `../act2/README.md`.
 - The one rule: `render(t)` depends only on `t`. No `requestAnimationFrame`, `Date.now()`, `Math.random()` or CSS transitions inside it. Check by capturing twice and comparing frames.
 

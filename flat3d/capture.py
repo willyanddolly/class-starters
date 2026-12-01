@@ -7,12 +7,12 @@
 #     ES modules (import ...) from a file:// address. Nothing leaves your computer: the server listens on 127.0.0.1 only.
 #   - --flag passes extra switches to Chromium (software WebGL, see README.md).
 # Run from the flat3d folder, using the web kit's Python:
-#   ../web/.venv/bin/python capture.py hop.html --seconds 6 --chromium /usr/bin/chromium            -> out/hop.mp4
-#   ../web/.venv/bin/python capture.py hop.html --seconds 6 --clear --chromium /usr/bin/chromium    -> out/hop.webm
-#   ../web/.venv/bin/python capture.py check.html --still 2 --chromium /usr/bin/chromium            -> out/check-2s.png
+#   .venv/bin/python capture.py hop.html --seconds 6 --chromium /usr/bin/chromium            -> out/hop.mp4
+#   .venv/bin/python capture.py hop.html --seconds 6 --clear --chromium /usr/bin/chromium    -> out/hop.webm
+#   .venv/bin/python capture.py check.html --still 2 --chromium /usr/bin/chromium            -> out/check-2s.png
 # For each frame it calls render(i/fps), takes a picture of the #stage element, then ffmpeg joins them.
-#   ../web/.venv/bin/python capture.py hop.html --audio song.mp3 ...                                (adds sound)
-#   ../web/.venv/bin/python capture.py onemore.html --start 13.5 --seconds 6 --name pop ...          (just a piece: the pop -> out/pop.mp4)
+#   .venv/bin/python capture.py hop.html --audio song.mp3 ...                                (adds sound)
+#   .venv/bin/python capture.py onemore.html --start 13.5 --seconds 6 --name pop ...          (just a piece: the pop -> out/pop.mp4)
 # Needs: Python 3, the playwright package, a Chromium, and ffmpeg (see README.md).
 import argparse, functools, http.server, pathlib, shutil, subprocess, sys, threading, time
 from urllib.parse import urlsplit

@@ -11,5 +11,5 @@ Read `../AGENTS.md` first.
 ## Rules here
 - One change at a time. Never batch several fixes into one step.
 - If they say something looks wrong, ask what they see before redrawing. When a part should look like something real, look at a reference picture of it first.
-- Check anything you draw: `python3 ../tools/check-svg.py yours.svg`.
+- Check anything you draw: `python3 check-svg.py yours.svg`.
 - `turnaround.svg` is an output; the script writes it again.

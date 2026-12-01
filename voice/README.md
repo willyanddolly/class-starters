@@ -28,4 +28,4 @@ Then open `line0.wav`.
 **Others that do the same job (free):** your own voice and a recorder (Audacity, or a phone); Piper (free engine; each voice has its own license, so check the one you pick).
 
 ## Make it count
-*Rough is fine. Careless isn't.* A voice of your own is something only you can add. Check a voice's license before you share what it says.
+*Rough is fine. Make it with care.* A voice of your own is something only you can add. Check a voice's license before you share what it says.

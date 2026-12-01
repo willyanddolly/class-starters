@@ -46,7 +46,7 @@ minisign -Vm class-starters-1.0.0.zip -P RWTNyI5hQHua/+/adma7SEFhczD4c0Fg1IKRJY6
 That's care, not a guarantee: you're in charge of your own computer, so check what you paste, only run files you trust, and keep your system updated.
 
 ## Make it count
-*Rough is fine. Careless isn't.*
+*Rough is fine. Make it with care.*
 
 - Make a lot. It's how you learn. Share the one you'd stand behind.
 - Watch or listen to yours all the way through before you share it.
@@ -60,6 +60,8 @@ An SVG file is text, and that text can carry a program. Before you open an SVG s
 ```
 python3 tools/check-svg.py their-file.svg
 ```
+
+The folders that take in drawings (`svg/`, `act2/`, `punch/`, `web/`, `3d/`, `flat3d/`, `blender/`) each carry the same checker as `check-svg.py`, so a folder copied on its own still has it: inside one of them, run `python3 check-svg.py their-file.svg`.
 
 It only lets through plain shapes and text (circles, paths, text, gradients and the like). Anything else (scripts, event handlers such as `onclick=`, pictures, frames, entities, links to other sites) is refused with a plain reason ("not safe to paste": the checker is one more layer of care, not a promise). If you didn't draw it yourself, including one a helper or a website made, check it first, every time. If it's refused, ask the sender or skip the file. The files in this kit pass (`python3 tools/check-svg.py svg/*.svg`).
 

@@ -12,7 +12,7 @@ Do one at a time. After each one, look again.
 | 5 | **Take something away** | Would it look worse without this? | "Take the whiskers off." |
 | 6 | **Finish it** | One line thickness? One color family? | "Give every outline the same thickness, and make him all one green." |
 
-## Rough is fine. Careless isn't.
+## Rough is fine. Make it with care.
 - Keep every version. You'll want to see how far it came, and to undo a step that didn't work.
 - If a change looks broken, say so, and say why. That's how the doodle-bug's arms got fixed.
-- Check anything a helper draws before you use it: `python3 ../tools/check-svg.py yours.svg`.
+- Check anything a helper draws before you use it: `python3 check-svg.py yours.svg`.

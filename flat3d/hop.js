@@ -1,6 +1,6 @@
 // flat3d/hop.js: the whole thing, once. A flat drawing (paper-thin) turns to show its thin side, puffs up round,
 // turns back to you, and hops on a little stage. Six seconds. Capture it:
-//   ../web/.venv/bin/python capture.py hop.html --seconds 6 --chromium /usr/bin/chromium          -> out/hop.mp4
+//   .venv/bin/python capture.py hop.html --seconds 6 --chromium /usr/bin/chromium          -> out/hop.mp4
 //   add --clear for a see-through background, to lay over your own video                         -> out/hop.webm
 // Settings are here at the top. Swap makeDoodlebug for makePumpkin or makeGhost to hop someone else.
 import * as THREE from "./vendor/three/three.module.js";

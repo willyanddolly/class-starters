@@ -6,11 +6,11 @@ Read `../AGENTS.md` first.
 `first-still` · `your-drawing-in-3d` · `your-own-version` · `check-3d` · `into-your-video`. Each is a short SKILL.md any helper can read; the walk-through below is the same steps in order.
 
 ## Walk-through
-1. Check `../web/.venv` exists (see `../web/README.md`); help them make it if not. Ask whether they have their own Chromium (`--chromium /usr/bin/chromium`).
+1. Check `.venv` exists in this folder (or `../web/.venv`, if they did the web class's setup; see this README's setup); help them make it if not. Ask whether they have their own Chromium (`--chromium /usr/bin/chromium`).
 2. Start with one still, not a video: `capture.py check.html --still 0`, give the path to `out/check-0s.png`, let them open it.
 3. Then `capture.py hop.html --seconds 6`, give the path to `out/hop.mp4`. It takes under a minute; say so first.
 4. One try-it at a time (README): one number or one color, one still, look.
-5. "Help me make my drawing 3D": if they didn't draw it themselves (including one a helper or a website made), `cookie.py` runs `../tools/check-svg.py` first and stops if it refuses. Never work around a refusal. Then `python3 cookie.py their.svg`, then `cookie.html`. Don't redraw their art; if it has arcs or text that `cookie.py` skips, say so and let them decide.
+5. "Help me make my drawing 3D": if they didn't draw it themselves (including one a helper or a website made), `cookie.py` runs `check-svg.py` first and stops if it refuses. Never work around a refusal. Then `python3 cookie.py their.svg`, then `cookie.html`. Don't redraw their art; if it has arcs or text that `cookie.py` skips, say so and let them decide.
 6. "Put it in my video": `--clear` gives a see-through `.webm`. Name free editors (Kdenlive, Shotcut) and say plainly that not every editor keeps the see-through part.
 
 ## Rules here

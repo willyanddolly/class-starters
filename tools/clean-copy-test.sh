@@ -73,7 +73,7 @@ echo "== flat3d"; cd flat3d
 grep -q "window.render" check.js && grep -q "window.render" hop.js && grep -q "window.render" cookie.js && python3 -m py_compile capture.py cookie.py && echo "flat3d: pages define render(t)"
 cmp -s vendor/three/three.module.js ../3d/vendor/three/three.module.js && cmp -s vendor/three/three.core.js ../3d/vendor/three/three.core.js && echo "flat3d: Three.js matches the 3d kit's copy"
 ! grep -qE 'src="https?:' check.html hop.html cookie.html && echo "flat3d: pages load nothing from the internet"
-python3 cookie.py ../svg/yours.svg | grep -q "filled shapes" && echo "flat3d: cookie.py reads yours.svg"
+python3 cookie.py yours.svg | grep -q "filled shapes" && echo "flat3d: cookie.py reads yours.svg"
 for b in ../tools/bad-svgs/*.svg; do python3 cookie.py "$b" >/dev/null 2>&1 && { echo "FAIL: cookie.py accepted $b"; exit 1; }; done; echo "flat3d: cookie.py stops on every bad SVG"
 PY=python3; [[ -x "$KIT/web/.venv/bin/python" ]] && PY="$KIT/web/.venv/bin/python"
 if $PY -c "import playwright" 2>/dev/null; then CH=$(command -v chromium || true)
@@ -81,6 +81,10 @@ if $PY -c "import playwright" 2>/dev/null; then CH=$(command -v chromium || true
   $PY capture.py hop.html --seconds 0.3 --fps 10 --clear ${CH:+--chromium $CH} >/dev/null && ffprobe -v error -show_entries stream=codec_name -of csv=p=0 out/hop.webm
   $PY capture.py cookie.html --seconds 0.2 --fps 10 ${CH:+--chromium $CH} >/dev/null && ffprobe -v error -show_entries stream=width,height -of csv=p=0 out/cookie.mp4
 else echo "flat3d: playwright not installed here, capture skipped"; fi; cd ..
+echo "== copies that let a folder stand alone"
+for d in svg act2 punch web 3d flat3d blender; do cmp -s tools/check-svg.py $d/check-svg.py || { echo "FAIL: $d/check-svg.py differs from tools/check-svg.py"; exit 1; }; done
+cmp -s svg/yours.svg flat3d/yours.svg && cmp -s act2/doodlebug.svg blender/doodlebug.svg && cmp -s act2/ghost.svg blender/ghost.svg && cmp -s act/pumpkin.svg blender/pumpkin.svg || { echo "FAIL: a copied drawing differs from its original"; exit 1; }
+echo "copies: the checker in 7 folders and the drawings in flat3d and blender match their originals"
 echo "== svg checker"
 # every SVG in the kit (and every one the steps above wrote) must PASS
 python3 tools/check-svg.py $(find . -name '*.svg' -not -path './node_modules/*' -not -path '*/node_modules/*' -not -path '*/.venv/*' -not -path '*/frames/*' -not -path './act/blink/*' -not -path './act/wave/*' -not -path './act/hop/*' -not -path './act2/ease/*' -not -path './act2/lag/*' -not -path './act2/straight/*' -not -path '*/build/*' -not -path './tools/bad-svgs/*') | grep -v ': ok, only plain' || true

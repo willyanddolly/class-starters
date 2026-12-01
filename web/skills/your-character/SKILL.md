@@ -6,7 +6,7 @@ description: Put the person's own drawing on the page and make its parts move (a
 # Your character on the page
 
 1. **Ask about the character first:** which parts move, and where each one bends. Don't guess pivots.
-2. **Whose drawing is it?** If they didn't draw it themselves (including one a helper or a website made), check it first, every time: `python3 ../tools/check-svg.py yours.svg`. Never work around a refusal. The page is set up not to run code from inside it; that's one layer of care, not the check, and they're in charge of their own computer.
+2. **Whose drawing is it?** If they didn't draw it themselves (including one a helper or a website made), check it first, every time: `python3 check-svg.py yours.svg`. Never work around a refusal. The page is set up not to run code from inside it; that's one layer of care, not the check, and they're in charge of their own computer.
 3. Paste the SVG into the `mine` box in `hop.html`; set `CHARACTER = "mine"` in `hop.js`. Try `"ghost"` first if they want to see a swap work.
 4. Parts need `<g id="..." data-pivot="x,y">` (names from `../act2/README.md`); the `<svg>` line needs `data-ground="x,y"` (between the feet).
 5. **Code goes in the .js file, never in the .html.** No `<script src>` from outside the folder, no CDN links, nothing fetched from the internet.

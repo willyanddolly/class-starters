@@ -35,4 +35,4 @@ Then open `hop.mp4`: a wind-up, a hop, a little extra. For the others, put `blin
 **Others that do the same job (free):** vtracer or potrace (trace a drawing into SVG); Inkscape (draw and edit SVG by hand); Krita, Synfig, OpenToonz or Blender (animate with a timeline instead of a script). Remotion makes videos from code too; it's free for individuals but not open source.
 
 ## Make it count
-*Rough is fine. Careless isn't.* Watch it all the way through before you share it. Fix one thing you noticed.
+*Rough is fine. Make it with care.* Watch it all the way through before you share it. Fix one thing you noticed.

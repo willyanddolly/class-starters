@@ -2,10 +2,10 @@
 """cookie.py: turn your own flat drawing (an SVG file) into points the 3D page can use, like a cookie cut from dough.
 
 Usage (from the flat3d folder):
-    python3 cookie.py ../svg/yours.svg           -> mine.json, then open cookie.html (see README.md)
+    python3 cookie.py yours.svg           -> mine.json, then open cookie.html (see README.md)
 
 What it does, in order:
-  1. Runs the kit's SVG checker (../tools/check-svg.py) on your file. If the checker refuses it, this stops.
+  1. Runs the SVG checker next to it (check-svg.py) on your file. If the checker refuses it, this stops.
      An SVG from somewhere else is a small program until it's checked. That's one layer of care, not a guarantee.
   2. Reads the shapes: path, circle, ellipse, rect, polygon. Filled shapes become cookies; lines with no fill
      (like a stem or a rib line) become thin tubes.
@@ -30,7 +30,7 @@ if len(sys.argv) != 2:
 src = pathlib.Path(sys.argv[1])
 
 # 1. the checker first, every time
-check = subprocess.run([sys.executable, str(here.parent / "tools" / "check-svg.py"), str(src)])
+check = subprocess.run([sys.executable, str(here / "check-svg.py"), str(src)])
 if check.returncode != 0:
     sys.exit("The SVG checker refused this file (see above), so cookie.py stopped. Nothing was written.")
 
