@@ -14,6 +14,7 @@ Read `../AGENTS.md` first, if it's there. If this folder came on its own, these 
 2. For `speak.py`: check Python 3. Make a virtual environment in this folder, then `pip install kokoro soundfile`. Say the first run downloads the voice model.
 3. Run `python3 speak.py`. Give them the path to `line0.wav`; let them play it.
 4. Change the words, then the voice. One at a time.
+5. If a word comes out wrong, check whether it's a two-way word (read, record, live, close, use). Help them reword the line so only one way fits; point to `../voice2/` (Say It Right) only if they want to pin how a word is said.
 
 ## Rules here
 - Don't play the sound for them; give the path.

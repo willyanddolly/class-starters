@@ -21,7 +21,8 @@ Then open `line0.wav`.
 ## Try it
 1. Change the words in `say = "..."`.
 2. Change `voice = "am_puck"` to `af_heart`, `bf_lily` or `am_michael`.
-3. Read your whole script out loud yourself in one go, then cut it at the full stops in a free editor like Audacity. A phone recorder works too.
+3. **Listen for two-way words.** Some words are spelled one way and said two ways: *read* (reed or red), *record*, *live*, *close*, *use*. The voice has to guess which one you mean, and sometimes it guesses wrong. If it does, change the words so only one way fits ("I'll read it" can become "I'll go through it"). To tell the voice exactly how to say a word instead, see the Say It Right class (the `voice2/` folder).
+4. Read your whole script out loud yourself in one go, then cut it at the full stops in a free editor like Audacity. A phone recorder works too.
 
 ## Tools
 **We used:** Kokoro (free to use, Apache-2.0).
