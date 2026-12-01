@@ -12,6 +12,7 @@ It builds on the `voice/` folder (get a line talking), but you don't need to hav
 | `sounds.py` | Prints the sounds a line is *planned* with, without speaking. The quick check. `--twoway` also flags words said two ways (read, record). |
 | `listen.py` | **Optional.** Reads a sound file back to text, with word times. Needs one extra install. |
 | `golden.py` | Remembers what one fixed test line sounds like, and later tells you whether it still does. |
+| `takes.py` | Remembers every take you kept, exactly, and later tells you which ones changed. |
 | `kit.py` | Shared helpers the others use. Read it if you're curious; you don't run it. |
 | `requirements.lock` | The exact package versions this folder was tested with. |
 
@@ -116,11 +117,18 @@ same (length 5.059s, loudness -25.81 dB, all 7 bands within 1.0 dB)
 
 The fingerprint is coarse: it catches a changed model, a changed speed or a different voice, and it can miss a small change. It tells you where to look; your ears decide.
 
+### `takes.py`: check every take, exactly
+```
+python3 takes.py save  out/
+python3 takes.py check out/
+```
+`golden.py` checks one test line, roughly. `takes.py` checks every take you kept, exactly: `save` writes a fingerprint (a SHA-256 checksum) of each `.wav` into `takes.sha256`, and `check` says **same**, **different** or **missing** for each one, then `all match` or how many changed. One changed sample is enough to show up. On our computer, the same card and the same line made the same file twice, byte for byte, so `all match` is what you should see when nothing changed. After an update or on a new computer, a `different` take means the model, a package or the computer changed something: listen to that one before you use it. Keep `takes.sha256` with your project.
+
 **What has to stay fixed for a voice to sound the same tomorrow:**
 1. The model files (pinned in `kit.py` to one exact version).
 2. The packages (`requirements.lock`).
 3. The voice card. Don't edit a card a finished project used; copy it to a new name.
-4. A golden line you check after any upgrade or on a new computer.
+4. A golden line you check after any upgrade or on a new computer, and `takes.py check` for the takes you already kept.
 
 ## Write for the ear
 The voice reads what you write the way a person reads a script, so write the script for listening.

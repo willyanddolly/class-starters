@@ -176,8 +176,10 @@ echo "== voice2"
 # voice2 needs kokoro (see voice2/README.md). Use voice2/.venv if there is one, else python3 if it can import kokoro.
 V2=""; [[ -x "$KIT/voice2/.venv/bin/python" ]] && V2="$KIT/voice2/.venv/bin/python"; [[ -z "$V2" && -n "${VOICE2_PY:-}" ]] && V2="$VOICE2_PY"
 [[ -z "$V2" ]] && python3 -c "import kokoro" 2>/dev/null && V2=python3
-python3 -m py_compile voice2/kit.py voice2/card.py voice2/sounds.py voice2/listen.py voice2/golden.py && echo "voice2: scripts compile"
+python3 -m py_compile voice2/kit.py voice2/card.py voice2/sounds.py voice2/listen.py voice2/golden.py voice2/takes.py && echo "voice2: scripts compile"
 python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('voice2/cards/*.json')]" && echo "voice2: cards are valid JSON"
+(cd voice2 && mkdir -p _t && printf a > _t/a.wav && printf b > _t/b.wav && python3 takes.py save _t >/dev/null && python3 takes.py check _t | grep -q "all match" \
+  && printf x >> _t/b.wav && ! python3 takes.py check _t >/dev/null && { python3 takes.py check _t || true; } | grep -q "different  b.wav" && rm -rf _t takes.sha256) && echo "voice2: takes.py says all match, then catches a changed take" || { echo "FAIL: voice2 takes.py"; exit 1; }
 if [[ -n "$V2" ]]; then
   # the real Kokoro planner: the two-word tag [P Y] gets an extra "pˈi" and loses its full stops; the one-word tag [py] doesn't
   (cd voice2 && T='To run the script, type python3 hello dot %s(/pˈiː wˈaɪ/). On Windows, it'"'"'s %s(/pˈiː wˈaɪ/), hello dot %s(/pˈiː wˈaɪ/).'

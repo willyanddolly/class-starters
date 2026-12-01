@@ -1,6 +1,11 @@
 # AGENTS.md: voice2
 
-Read `../AGENTS.md` first.
+Read `../AGENTS.md` first, if it's there. If this folder came on its own, these are the rules from it that matter here:
+- **Ask instead of assuming.** They may never have opened a terminal. One step at a time, in plain words.
+- **Don't play or open things for them.** Give the path and let them listen.
+- **Keep it on their computer.** Don't upload, publish or push anything unless they ask for that exact thing. The only downloads are the README's setup lines and the pinned model.
+- **Never use `sudo`.** Install only what the README lists, at the versions shown.
+- **Their voice is theirs.** Never make a voice sound like a real person without their OK, and if they publish a made voice, help them say so.
 
 ## Walk-through
 1. Ask first: do they want a made voice, or to record their own? Recording needs nothing installed beyond a recorder. Check their Python version: Kokoro needs 3.10 to 3.12.
