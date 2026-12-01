@@ -61,7 +61,7 @@ python3 --version
 It should print something like `Python 3.12.3`. Any 3.x is fine. If the terminal says `python3` isn't found:
 - **Linux:** it's very likely there already. If not, your system's package manager or software store has it (look for "python3").
 - **Mac:** download it from python.org, or install it with a package manager such as Homebrew.
-- **Windows:** download it from python.org, or get it from the store app that comes with Windows. During the install, tick "Add Python to PATH" if it asks. Then open a **new** terminal. On Windows the command may be `py` or `python` instead of `python3`: try `py --version`.
+- **Windows:** get the **Python install manager**, free from python.org/downloads or the Microsoft Store app (they're the same). Install it, then open a **new** terminal and type `python --version` (or `py --version`). On Windows the command is `python` or `py`, not `python3`. If neither is found, the "Troubleshooting" part of Python's Windows page helps: https://docs.python.org/3/using/windows.html. (Older Python installers asked you to tick "Add Python to PATH"; the class video shows that one. If yours asks, tick it.)
 
 Python is free and open source (the Python Software Foundation license, which allows free use). You're in charge of your computer: install it from python.org or your system's own store, not from a link someone sent you.
 

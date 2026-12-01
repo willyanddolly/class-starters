@@ -1,9 +1,9 @@
 # AGENTS.md: start
 
-Read `../AGENTS.md` first.
+Read `../AGENTS.md` first, if it's there. If this folder came on its own, the rules below are the ones that matter here.
 
 ## Walk-through
-1. Ask what they have: their system (Linux, Mac or Windows), whether they can open a terminal, and whether Python 3 is installed (`python3 --version`; on Windows `py --version`). If not, point them to python.org or their system's package manager or store (free). Don't download or install anything for them.
+1. Ask what they have: their system (Linux, Mac or Windows), whether they can open a terminal, and whether Python 3 is installed (`python3 --version`; on Windows `py --version`). If not, point them to python.org or their system's package manager or store (free). On Windows that's the Python install manager (python.org/downloads or the Microsoft Store app); the older installer's "Add Python to PATH" box, which the class video shows, isn't in it. Don't download or install anything for them.
 2. Open a terminal together, one step at a time: `pwd`, `ls`, `cd`, `cd ..`, Tab, the up arrow. Say what each one does in plain words. On Windows, name the differences (`dir` in Command Prompt; PowerShell accepts `ls`, `pwd` and `cd`).
 3. Help them pick a free editor (VSCodium, Kate, Geany, Neovim). Don't push one.
 4. `hello.py`: show the settings at the top, run `python3 hello.py` (`py hello.py` on Windows), then change **one** setting, save, run again. If nothing changed, ask whether they saved.
