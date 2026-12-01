@@ -1,6 +1,13 @@
 # AGENTS.md: act
 
-Read `../AGENTS.md` first.
+Read `../AGENTS.md` first, if it's there. If this folder came on its own, these are the rules from it that matter here:
+- **Ask instead of assuming.** They may never have opened a terminal. One step at a time, in plain words.
+- **One change at a time.** Change one number or word, run it, look.
+- **Don't play or open things for them.** Give the path and let them open it.
+- **Keep it on their computer.** Don't upload, publish or push anything unless they ask for that exact thing.
+- **Free tools first.** If something paid would help, say so, and say it's optional.
+- **Never use `sudo`.** If something needs installing, use their system's usual way and check with them first.
+- **Their work is theirs.** Never redraw something they made unless they ask.
 
 ## Walk-through
 1. Check they have `python3`, `rsvg-convert` and `ffmpeg` (`command -v ...`). If not, help them install with their system's package manager.
