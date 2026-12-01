@@ -1,6 +1,14 @@
 # AGENTS.md: web
 
-Read `../AGENTS.md` first.
+Read `../AGENTS.md` first, if it's there. If this folder came on its own, these are the rules from it that matter here:
+- **Ask instead of assuming.** They may never have opened a terminal. One step at a time, in plain words.
+- **Don't play or open things for them.** Give the path and let them open it.
+- **Keep it on their computer.** Don't upload, publish or push anything unless they ask for that exact thing.
+- **Free tools first.** If something paid would help, say so, and say it's optional.
+- **Never use `sudo`,** and never turn the browser's sandbox off. Install only the README's setup lines, at the versions shown.
+- **Nothing from the internet goes into a page.** No `<script src>` outside this folder, no CDN links.
+- **SVG from outside is a program until checked.** Run `python3 check-svg.py FILE` on any SVG they didn't draw themselves, every time; it's one layer of care, not a promise.
+- **Their work is theirs.** Never redraw something they made unless they ask.
 
 ## Skills (one per step, in `skills/`)
 `first-capture` · `your-character` · `ease-the-move` · `land-on-the-beat` · `check-the-page` · `into-your-video`. Each is a short SKILL.md any helper can read; the walk-through below is the same steps in order.
@@ -15,7 +23,7 @@ Read `../AGENTS.md` first.
 - Ask about their character first: which parts move, and where each one bends. Don't guess pivots.
 - The pages keep their code in `hop.js` / `beat.js` next to them, with the settings at the top; the .html has only the stage, the drawings and the `mine` box. The page is set up not to run inline scripts, so never put code in the .html. That is one layer of care, not the check: check any outside SVG first, every time, and remind them they are responsible for their own computer.
 - Start from `hop.html`. Paste their SVG into the `mine` box in `hop.html` and set `CHARACTER = "mine"` in `hop.js`. If you didn't draw it yourself, including one a helper or a website made, check it first, every time: `python3 check-svg.py yours.svg`.
-- Parts need `<g id="..." data-pivot="x,y">`; the `<svg>` line needs `data-ground="x,y"` (between the feet). Use the part names from `../act2/README.md`.
+- Parts need `<g id="..." data-pivot="x,y">`; the `<svg>` line needs `data-ground="x,y"` (between the feet). The names this page moves: `antenna-left`, `antenna-right`, `tail` (they trail behind the hop) and `eye-left`, `eye-right` (they blink); any part you leave out stays still.
 - The one rule: `render(t)` depends only on `t`. No `requestAnimationFrame`, `Date.now()`, `Math.random()` or CSS transitions inside it. Check by capturing twice and comparing frames.
 
 ## Rules here
