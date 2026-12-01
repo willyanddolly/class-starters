@@ -37,7 +37,7 @@ Put `lag` or `straight` where it says `ease` for the other two videos. `sheet.py
    > Draw my character as an SVG for the act2 kit: a round green frog with long legs and a bow tie. Give every part that moves its own name and a pivot, like doodlebug.svg.
 
    Look at what it drew. If it isn't quite yours, say what to change, one thing at a time. Run `python3 check-svg.py yours.svg` before anything renders it.
-5. **Bring your own.** Draw your character as SVG (by hand in a text editor, in Inkscape, or trace a photo of your drawing). Then, like `doodlebug.svg`:
+5. **Bring your own.** Draw your character as SVG (by hand in a text editor, in Inkscape, or trace a photo of your drawing; the Shapes That Remember class's `svg/` folder shows how to trace, and the three traps to look for). Then, like `doodlebug.svg`:
    - wrap each moving part in `<g id="...">` with `data-pivot="x,y"` where it bends;
    - put parts that move with the head *inside* `<g id="head">`;
    - add `data-ground="x,y"` (the point between its feet) and `data-scale` to the `<svg>` line;
