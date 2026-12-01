@@ -19,10 +19,10 @@ ffmpeg -framerate 30 -i frames/f%04d.png -pix_fmt yuv420p flip.mp4
 Then open `flip.mp4`.
 
 ## Try it
-1. In `flip.py`, change `30` in the last command to `15`. Same pages, slower video.
+1. In the last command (the `ffmpeg` line), change `-framerate 30` to `-framerate 15`. Same pages, slower video.
 2. Change `4.5` to `2`. The ball moves less each page.
 3. Change `cy="90"` to `cy="{90 + n}"`. Now it drifts down too.
-4. Change `range(60)` and the `30` together and see how long the video is.
+4. Change `range(60)` in `flip.py` and `-framerate 30` in the last command together, and see how long the video is.
 
 ## Tools
 **We used:** Python, `rsvg-convert`, `ffmpeg`.

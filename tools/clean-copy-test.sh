@@ -18,6 +18,9 @@ sed 's/nmae/NAME/' oops.py > oops-fixed.py; python3 oops-fixed.py | grep -q "All
 echo "== svg"; python3 tools/check-svg.py svg/*.svg
 for f in svg/*.svg; do rsvg-convert "$f" -o "${f%.svg}.png"; done; echo "svg: all render"
 echo "== sound"; grep -q 'createOscillator' sound/tone.html && echo "sound: tone.html present (click-test in a browser by hand)"
+(cd sound && ffmpeg -v error -f lavfi -i "sine=frequency=660:duration=0.5" -af "afade=t=out:st=0.1:d=0.4" yours.wav && ffmpeg -v error -i yours.wav -ar 48000 clip.wav \
+  && ffmpeg -v error -i clip.wav -af "asetrate=48000*0.7,aresample=48000" big.wav && ffmpeg -v error -i clip.wav -af "atempo=0.7" slow.wav && ffmpeg -v error -i clip.wav -af "lowpass=f=600" muffled.wav \
+  && ffmpeg -i big.wav -af volumedetect -f null - 2>&1 | grep -q max_volume && echo "sound: the recording lines run (plop, tape, tempo, muffle, loudness)") || { echo "FAIL: sound recording lines"; exit 1; }
 echo "== move"; cd move; python3 flip.py
 for f in frames/*.svg; do rsvg-convert "$f" -o "${f%.svg}.png"; done
 ffmpeg -v error -y -framerate 30 -i frames/f%04d.png -pix_fmt yuv420p flip.mp4
