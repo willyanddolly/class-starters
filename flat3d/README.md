@@ -17,7 +17,7 @@ You don't need to make your whole video this way. A few seconds of 3D drop into 
 
 **How the classes work: mistake, fix, your turn.** Every lesson is a mistake we really made. You see it, then the fix, then it's your turn: this kit has the same mistakes built in, behind a switch (`MISTAKE` in `check.js` for part one and in `onemore.js` for part two, below), so you can make each one on purpose, watch it break, and fix it.
 
-This is the kit for both "From Flat to 3D" classes: part one, "Your Character", and part two, "Stage and Song". It builds on `../3d/` (paper cut-outs on a stage), but you don't need that one.
+This is the kit for both "From Flat to 3D" classes: part one, "Your Character", and part two, "Stage and Song". It builds on The Paper Stage class (paper cut-outs on a stage), but you don't need that one.
 
 ## What's here
 | File | What it is |
@@ -34,7 +34,7 @@ This is the kit for both "From Flat to 3D" classes: part one, "Your Character", 
 | `vendor/three/` | Three.js, the free 3D library the pages use (MIT license). Copied in, so nothing loads from the internet. |
 
 ## Set up (once)
-**New to the terminal?** The `start/` folder and its class, "First Steps", show how to open one, find a folder, and run a script.
+**New to the terminal?** The class "First Steps" (the `start/` folder) shows how to open one, find a folder, and run a script.
 
 Needs Python 3 and ffmpeg. In this folder:
 ```
@@ -62,6 +62,8 @@ then open `http://127.0.0.1:8000/check.html` (or `hop.html`, `cookie.html`) in a
 ```
 Leave out `--chromium /usr/bin/chromium` if you installed Playwright's own browser.
 
+**No usable graphics chip?** Add `--flag=--use-angle=swiftshader --flag=--enable-unsafe-swiftshader` to the command. Chromium then draws in software: much slower, same kind of picture. Those two are the only switches `capture.py` accepts; it stops with a message for anything else, and it never turns the sandbox off.
+
 **One picture first.** Checking a color or a pose? Take one still (`--still`). It takes a second or two. Recording a whole video to check one look takes much longer.
 
 ## Your own version of the video
@@ -76,7 +78,7 @@ Leave out `--chromium /usr/bin/chromium` if you installed Playwright's own brows
 - **Just a piece** (the pop, for a title): `--start` and `--seconds` pick the part, and `--name` keeps it from replacing your whole video:
   `.venv/bin/python capture.py onemore.html --start 13.5 --seconds 6 --audio the-song.mp3 --name pop --chromium /usr/bin/chromium` -> `out/pop.mp4`
 - **Part one's mistakes, on purpose:** set `MISTAKE` near the top of `check.js` to `"nolight"` (the black screen), `"soft"` (dark and muddy, no outline) or `"nofill"` (shadows like black holes), and take one still at 0 to 3 seconds: `.venv/bin/python capture.py check.html --still 1 --chromium /usr/bin/chromium`. Set it back to `""` after.
-- **Part two's mistakes, on purpose:** set `MISTAKE` near the top of `onemore.js` to `"wall"`, `"sunk"`, `"hidden"`, `"behind"` or `"leftover"`, take one still, and see what each looks like. Set it back to `""` after.
+- **Part two's mistakes, on purpose:** set `MISTAKE` near the top of `onemore.js` to one of these, take one still at the time given (`--still 16`, and so on), and see what it looks like: `"wall"` or `"hidden"` at 16, `"leftover"` at 23, `"behind"` at 38, `"sunk"` at 60 (the doodle-bug hops in at 55). Each shows only once its part of the song has started. Set it back to `""` after.
 
 ## Your own drawing
 1. Draw it as an SVG (Inkscape is free), or use `yours.svg` (in this folder) to try it out.
@@ -86,6 +88,8 @@ Leave out `--chromium /usr/bin/chromium` if you installed Playwright's own brows
 
 The first filled shape is the cookie's body. Shapes after it are thin pieces on the front (a face). Lines with no fill become tubes: on the front if they're mostly inside the body (a rib), through the middle if they stick out (a stem). `cookie.py` can't read arcs (the `A` command), text or gradients; it tells you what it skipped.
 
+**Traced from paper?** Anything the color of the paper becomes a hole, and the cookie is cut right through there: you'll see the background through it. Fill those parts in before you trace. A gap you drew closed stays solid, and thin lines vanish when it's shrunk. The Shapes That Remember class (its `svg/` folder) shows how to trace, and how to get the tracer's file past the checker.
+
 ## Use it in your own video
 Record with `--clear` for a see-through background. You get a `.webm` file. Drop it on a track above your video in a video editor, and slide it to where you want it. Free editors that read it include Kdenlive and Shotcut. (Not every editor keeps the see-through part; if yours shows black, record without `--clear` and use the editor's own keying, or try another editor.)
 
@@ -94,12 +98,12 @@ One honest note: for a single quick title, an editor's own 3D text is faster. Th
 ## Try it
 1. In `chars.js`, change the pumpkin's `ORANGE` to another color. Take one still of `check.html`.
 2. In `hop.js`, change `WHO = makeDoodlebug` to `makePumpkin`. Record it.
-3. In `cookie.js`, change `THICK` from `0.45` to `0.15`. A thin cookie, or a thick one?
+3. In `cookie3d.js`, change `THICK` from `0.45` to `0.15`, then take one still of `cookie.html`. A thin cookie, or a thick one?
 4. Run `cookie.py` on your own drawing.
 
 ## Tools
 **We used:** Three.js in a web browser, Playwright to take the pictures, ffmpeg to join them.
-**Others that do the same job (free):** Blender (its own class in this series, `../blender/`), Godot, A-Frame, Babylon.js.
+**Others that do the same job (free):** Blender (its own class in this series, Cookie-Cutter 3D), Godot, A-Frame, Babylon.js.
 
 ## Make it count
 *Rough is fine. Make it with care.* Stand up something only you would draw.

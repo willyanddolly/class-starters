@@ -1,6 +1,12 @@
 # AGENTS.md: flat3d
 
-Read `../AGENTS.md` first.
+Read `../AGENTS.md` first, if it's there. If this folder came on its own, these are the rules from it that matter here:
+- **Ask instead of assuming.** They may never have opened a terminal. One step at a time, in plain words.
+- **Don't play or open things for them.** Give the path and let them open it.
+- **Keep it on their computer.** Don't upload, publish or push anything unless they ask for that exact thing. Keep everything in this folder.
+- **Free tools first.** If something paid would help, say so, and say it's optional.
+- **SVG from outside is a program until checked.** `cookie.py` runs `check-svg.py` on every drawing; it's one layer of care, not a promise.
+- **Their work is theirs.** Never redraw something they made unless they ask.
 
 ## Skills (one per step, in `skills/`)
 `first-still` · `your-drawing-in-3d` · `your-own-version` · `check-3d` · `into-your-video`. Each is a short SKILL.md any helper can read; the walk-through below is the same steps in order.
@@ -16,7 +22,7 @@ Read `../AGENTS.md` first.
 ## Rules here
 - **If capture stops with "No usable sandbox":** use the system Chromium. Never turn the sandbox off, and never change system settings with `sudo`.
 - **Never add a `<script src>` outside this folder, CDN links or any file fetched from the internet.** Don't run commands that download code beyond the README's setup lines. Never use `sudo`.
-- `capture.py` refuses pages outside this folder and serves only this folder. `--flag` is only for the software-graphics switches in `../3d/README.md`.
+- `capture.py` refuses pages outside this folder and serves only this folder. `--flag` is only for the two software-graphics switches in this README (`--use-angle=swiftshader`, `--enable-unsafe-swiftshader`); `capture.py` refuses any other.
 - The one rule of `render(t)`: it depends only on `t`. No `requestAnimationFrame`, `Date.now()`, `Math.random()` inside it.
 - `cookie3d.js` (used by `cookie.js` and `onemore.js`) reads `mine.json` only, never an SVG. Keep it that way: the SVG is read once, by `cookie.py`, after the checker.
 - `vendor/three/` is third-party (MIT), the same files as `../3d/vendor/three/`: don't edit it. `out/`, `build/` and `mine.json` aren't committed.
