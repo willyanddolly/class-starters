@@ -86,6 +86,12 @@ if $PY -c "import playwright" 2>/dev/null; then CH=$(command -v chromium || true
   $PY capture.py hop.html --seconds 0.3 --fps 10 --clear ${CH:+--chromium $CH} >/dev/null && ffprobe -v error -show_entries stream=codec_name -of csv=p=0 out/hop.webm
   $PY capture.py cookie.html --seconds 0.2 --fps 10 ${CH:+--chromium $CH} >/dev/null && ffprobe -v error -show_entries stream=width,height -of csv=p=0 out/cookie.mp4
 else echo "flat3d: playwright not installed here, capture skipped"; fi; cd ..
+echo "== pencil"; cd pencil
+python3 -m py_compile settings.py render.py post.py mix.py check.py scene.py && echo "pencil: scripts compile"
+if command -v blender >/dev/null || [[ -n "${BLENDER:-}" ]]; then
+  python3 render.py --preview --still 2 >/dev/null && test -f out/still.png && echo "pencil: one preview still"
+  python3 render.py --preview --look clean --still 2 >/dev/null && test -f out/clean.png && echo "pencil: the clean world (Two Worlds)"
+else echo "pencil: blender not found, renders skipped"; fi; cd ..
 echo "== copies that let a folder stand alone"
 for d in svg act2 punch web 3d flat3d blender; do cmp -s tools/check-svg.py $d/check-svg.py || { echo "FAIL: $d/check-svg.py differs from tools/check-svg.py"; exit 1; }; done
 cmp -s svg/yours.svg flat3d/yours.svg && cmp -s act2/doodlebug.svg blender/doodlebug.svg && cmp -s act2/doodlebug.svg 3d/doodlebug.svg && cmp -s act2/ghost.svg 3d/ghost.svg && cmp -s act2/ghost.svg blender/ghost.svg && cmp -s act/pumpkin.svg blender/pumpkin.svg || { echo "FAIL: a copied drawing differs from its original"; exit 1; }

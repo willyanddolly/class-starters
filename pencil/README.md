@@ -17,6 +17,7 @@ You'll render a small 3D scene (a table, a mug, a sheet of paper and a resting h
 | `post.py` | The pencil: paper, then hatching, then the boiled graphite line. Written to be read. |
 | `mix.py` | Class 2, "Two Worlds": the clean look, the masks, the eraser, the color that stays and the split. |
 | `check.py` | A tiny flicker check for your video, plus a one-frame-per-second contact sheet. |
+| `AGENTS.md` | For a helper (an AI assistant) working in this folder: ask first, one small still first, never play anything for you. |
 
 ## Requirements (what we tested with)
 - Blender 5.2.2 (free, blender.org or your system's package manager). `blender --version` should print a version. If `blender` isn't found, set `BLENDER=/full/path/to/blender` before the command.
@@ -103,6 +104,7 @@ Try: (1) `WIPE_STOP = 0.5`, then `--look wipe --still 8`. Does the edge cut anyt
 | A thin thing (a sheet, a card) draws two lines per edge | Line Art draws both sides of a thin box | Make it paper-thin: a single flat face, like the paper in `make_paper()` in `scene.py` |
 | A small part (a finger, a button) turns into a dark blob | Lots of tiny outlines pile up | Turn that part's outline off (`obj.lineart.usage = 'NO_INTERSECTION'` or `'EXCLUDE'`) and outline the group instead; see the hand in `make_hand()` |
 | A surface seen edge-on blinks dark in the hatching | Its shading flips as the camera moves | Leave it out of the shade pass (`obj.hide_render = True`, as for the paper in `main()`); its line still draws |
+| A sign or a word reads backwards | It's turned the wrong way in 3D, and the 3D view hides it | Read every word in a still from the camera (`--preview --still`), never in Blender's 3D view |
 | "Nothing in the scene has a name starting with…" | `KEEP` or `WIPE_ONLY` names something that isn't there | Use `mug`, `paper`, `forearm` or a name from `scene.py` |
 | The wipe stops on something and you see two halves | `WIPE_STOP` sits where a thing is, or where one will cross later | Move it to an empty part of the table |
 | Fast, overlapping motion jitters | On twos, each pose is held for 2 frames, so fast things step | Draw that shot on ones: `--ones`, or `SHOT_ON_ONES = True` |
