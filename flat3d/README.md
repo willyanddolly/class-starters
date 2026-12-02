@@ -44,6 +44,10 @@ python3 -m venv .venv
 ```
 The last line downloads a Chromium of about 150 MB. If you already have Chromium or Chrome installed, skip it and add `--chromium /usr/bin/chromium` (your path) to the run commands below, as they show. Already did the setup for the web class (`../web/`)? Then skip all three lines and type `../web/.venv/bin/python` wherever this page says `.venv/bin/python`.
 
+**On a Mac:** the same three lines work in Terminal. Install ffmpeg your usual way (for example from ffmpeg.org). Leave out `--chromium` in the run commands unless you know your Chromium's path.
+
+**On Windows:** in PowerShell, the same steps are `python -m venv .venv`, then `.venv\Scripts\pip install playwright==1.65.2`, then `.venv\Scripts\playwright install chromium`. Wherever this page says `.venv/bin/python`, type `.venv\Scripts\python`, and `python` instead of `python3`. Leave out `--chromium`. ffmpeg comes from ffmpeg.org (its Windows builds page). We made and tested this kit on Linux; on a Mac or Windows the steps are the same in spirit, and the First Steps class has more on each.
+
 Type the lines exactly as written, and never use `sudo` for this. If it stops with "No usable sandbox", use your system's Chromium (`--chromium /usr/bin/chromium`). Never turn the sandbox off.
 
 **Why does `capture.py` run its own little server?** A page opened from a file can't load 3D module files; the browser blocks it. So `capture.py` serves this folder on your own computer only (`127.0.0.1`) while it works, then stops.
