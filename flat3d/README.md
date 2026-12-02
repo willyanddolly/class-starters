@@ -76,7 +76,7 @@ Leave out `--chromium /usr/bin/chromium` if you installed Playwright's own brows
 .venv/bin/python capture.py onemore.html --still 16 --chromium /usr/bin/chromium
 .venv/bin/python capture.py onemore.html --seconds 162.8 --audio the-song.mp3 --chromium /usr/bin/chromium
 ```
-2 minutes 43 seconds of video took about 11 minutes to record on our computer. Change `STAR`, the colors, the camera stops in `SHOTS`, or the counts in `COUNTS`. Where to get the song file: to come (it isn't in the kit).
+2 minutes 43 seconds of video took about 11 minutes to record on our computer. Change `STAR`, the colors, the camera stops in `SHOTS`, or the counts in `COUNTS`. Where to get the song file, and the simple rules for using it: the class description (part two). It isn't in the kit.
 
 - **Your own drawing as the star:** run `python3 cookie.py your-drawing.svg`, then set `STAR = makeCookie` in `onemore.js`.
 - **Just a piece** (the pop, for a title): `--start` and `--seconds` pick the part, and `--name` keeps it from replacing your whole video:
