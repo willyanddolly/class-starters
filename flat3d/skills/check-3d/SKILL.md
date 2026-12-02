@@ -17,6 +17,8 @@ Take stills (`--still`), at the start, the middle and the end of every camera mo
 | A face hidden behind a prop | Props placed by their own look | Check every face in every shot | `"hidden"`, `"behind"` |
 | Old props still peeking out | The new one popped up in front of the old one | Hide or remove the old one | `"leftover"` |
 | The camera dives through the set | Its path goes through a wall or roof | A still at each stop; plan the path around the set | |
+| Your drawing's soft shadow becomes a solid black slab | `cookie.py` makes every filled shape solid; it doesn't read see-through (opacity) | Ask first, then take the shadow out of a copy of the drawing (never their original); the stage makes its own shadow | |
+| An outline flickers for a moment | A piece pokes outside its own outline | Take stills a frame apart near the moment and look at each one | |
 | A hard line where the floor ends | The floor's edge shows against the background | Make the floor bigger, and fade it into the background color with fog | |
 | Text under something else on screen | A title placed before the overlay was | Check where every overlay sits; leave room | |
 | A whole line of code silently not running | A note added at the end of a code line commented out the rest | Put every note on its own line | |
