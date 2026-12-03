@@ -95,7 +95,7 @@ run_tests() {
   rm -f "$t/outside/reset.sh" "$t/outside/check.sh"
   (cd "$t/outside" && $SH ../hunt/reset.sh >/dev/null 2>&1 && $SH ../hunt/check.sh >/dev/null 2>&1)
   out_after=$(snap "$t/outside")
-  if [ $c1 -ne 0 ] && [ $c2 -ne 0 ] && echo "$r1" | grep -qi "hunt folder" && [ "$out_before" = "$out_after" ]; then
+  if [ $c1 -ne 0 ] && [ $c2 -ne 0 ] && echo "$r1" | grep -qi "hunt folder" && echo "$r2" | grep -qi "hunt folder" && [ "$out_before" = "$out_after" ]; then
     ok "T5 outside the hunt the scripts refuse, and nothing outside changes"
   else
     bad "T5 stays home (reset rc=$c1, check rc=$c2): $r1"
