@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice terminal: the treasure hunt</title>
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<main>
+<h1>Practice terminal: the treasure hunt</h1>
+<p>Somebody lost their pencil. Find it, and put it back in the pencil cup.</p>
+<section class="term">
+<div id="out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="-1"></div>
+<div class="inrow"><label for="cmd"><span class="sr">Type a command. You are in </span><span id="prompt">~/class-starters/hunt $</span></label>
+<input id="cmd" type="text" maxlength="512" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
+</section>
+<section class="note">
+<p>This is a practice terminal for trying the hunt before you've set up a real one. It knows only a few commands (type <code>help</code>),
+and it works on pretend folders that live in this page. It doesn't read or change any file on your computer, it doesn't use the
+internet, and it saves nothing: reload the page, or type <code>sh reset.sh</code> in the hunt folder, to start over.</p>
+<p>The real terminal is already on your computer, and the real hunt is right next to this file, in <code>start-here</code>.
+The README in the hunt folder says how to play it there.</p>
+<p>Stuck? <code>pwd</code> says where you are, <code>cd ..</code> goes up one room, and the notes say where to look next.
+The up arrow brings back your last command; Tab finishes a name.</p>
+</section>
+</main>
+<script src="hunt.js"></script>
+<script src="shell.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

@@ -11,12 +11,15 @@ New to the terminal? Do `../start` (First Steps) first: it shows how to open a t
 | `check.sh` | Says whether the hunt is done. It looks at where the pencil ended up, not at what you typed, so any way you got there counts. |
 | `reset.sh` | Starts the hunt over. It's also the recipe for the hunt: every room and clue is written in it. |
 | `build-your-own/` | An empty hunt for you to build, with its own `check.sh`. |
+| `play/play.html` | A practice terminal: open it in your browser to try the hunt before you've set up a terminal. It works on pretend folders inside the page; it doesn't touch your files or use the internet. |
 | `tests/run.sh` | The kit's own tests (for the curious; you don't need them to play). |
 | `AGENTS.md` | Rules for an AI helper working with you here. |
 
 These are plain shell scripts. They only read and change files inside this folder, nothing is downloaded, and they never ask for your password. A script is a program, so read it before you run it, these ones included.
 
 **On Windows**, use WSL or Git Bash (both free), so the commands here work the same as on Linux and Mac.
+
+**No terminal set up yet?** Open `play/play.html` in your browser (double-click it). It's the same hunt in a practice terminal that knows a few commands. When you're ready, play the real one here.
 
 ## 1. Play one
 Go into the hunt and look around:

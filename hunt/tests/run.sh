@@ -149,6 +149,15 @@ run_tests() {
   fi
   rm -rf "$t"
 
+  # T12 the practice page: play/play.html opens from the folder, keeps its own strict policy, and reaches for nothing outside it
+  p="$KIT/play"
+  if [ -f "$p/play.html" ] && [ -f "$p/shell.js" ] && [ -f "$p/play.js" ] && [ -f "$p/hunt.js" ] && [ -f "$p/play.css" ] \
+     && grep -q "connect-src 'none'" "$p/play.html" && ! grep -qE "https?://|fetch *\(|XMLHttpRequest|WebSocket|localStorage|innerHTML" "$p"/*.html "$p"/*.js; then
+    ok "T12 play/play.html is there, with its own strict policy and nothing that reaches outside"
+  else
+    bad "T12 play/: missing files, or something that reaches outside"
+  fi
+
   # T8 template: the build-your-own check fails on the empty template and passes on a built sample
   t=$(fresh)
   b="$t/hunt/build-your-own"

@@ -1,0 +1,14 @@
+body{margin:0;background:#f7f1e6;color:#26231f;font:17px/1.5 system-ui,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.4em 0}
+.term{background:#1f1d1b;border-radius:14px;padding:14px 16px;margin:18px 0}
+#out{font:15px/1.45 ui-monospace,"DejaVu Sans Mono",monospace;color:#f3eee4;white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;min-height:15em;overflow-y:auto}
+#out .typed{color:#9fd39a}
+#out .room{color:#8ab8ff;font-weight:700}
+#out .intro{color:#d8cfbf}
+.inrow{margin-top:8px}
+.inrow label{display:block;font:15px ui-monospace,monospace;color:#9fd39a;overflow-wrap:anywhere}
+#cmd{box-sizing:border-box;width:100%;font:16px ui-monospace,monospace;background:#2b2825;color:#f3eee4;border:1px solid #5a534b;border-radius:8px;padding:8px 10px}
+#cmd:focus{outline:2px solid #9fd39a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note code{background:#efe7d8;padding:0 .25em;border-radius:4px}

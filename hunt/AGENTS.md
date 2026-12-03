@@ -4,10 +4,11 @@ Read `../AGENTS.md` first, if it's there. If this folder came on its own, the ru
 
 ## Walk-through
 1. Ask what they have: their system, and whether they can open a terminal. On Windows, they need WSL or Git Bash (free) for these scripts; don't install anything for them.
-2. Play first. Let them type `ls`, `cat`, `cd` and `cd ..` themselves, and find the clues themselves. Only hint if they ask: the kitchen note says to search the cookbook for the word "box".
-3. When they're stuck in a long file, show `grep`, then `find`, in plain words.
-4. They move the pencil home with `mv`, then run `sh ../check.sh` from `start-here`. Any route that gets the pencil into `pencil-cup` counts.
-5. Build-your-own: help them set TREASURE and GOAL in `check.sh` first, run it and see "Not yet", then build rooms until a play-through says "You made it!".
+2. No terminal yet? `play/play.html` opens in a browser and plays the same hunt on pretend folders. It plays the hunt as it comes in the kit, not changes made here, so leave the files in `play/` as they are.
+3. Play first. Let them type `ls`, `cat`, `cd` and `cd ..` themselves, and find the clues themselves. Only hint if they ask: the kitchen note says to search the cookbook for the word "box".
+4. When they're stuck in a long file, show `grep`, then `find`, in plain words.
+5. They move the pencil home with `mv`, then run `sh ../check.sh` from `start-here`. Any route that gets the pencil into `pencil-cup` counts.
+6. Build-your-own: help them set TREASURE and GOAL in `check.sh` first, run it and see "Not yet", then build rooms until a play-through says "You made it!".
 
 ## Rules here
 - **Slow and one step at a time.** If they're lost, go back to `pwd`.
