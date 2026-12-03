@@ -1,0 +1,321 @@
+Page 1. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 2. toast: bread, and patience
+Page 3. lemonade: lemons, water, sugar, lots of ice
+Page 4. rice: one cup of rice, two cups of water, a lid
+Page 5. banana bread: three old bananas, flour, sugar, an egg
+Page 6. scrambled eggs: eggs, a fork, a low flame
+Page 7. popcorn: corn, a pot with a lid, a shake now and then
+Page 8. pancakes: flour, milk, one egg, a pinch of salt
+Page 9. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 10. toast: bread, and patience
+Page 11. lemonade: lemons, water, sugar, lots of ice
+Page 12. rice: one cup of rice, two cups of water, a lid
+Page 13. banana bread: three old bananas, flour, sugar, an egg
+Page 14. scrambled eggs: eggs, a fork, a low flame
+Page 15. popcorn: corn, a pot with a lid, a shake now and then
+Page 16. pancakes: flour, milk, one egg, a pinch of salt
+Page 17. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 18. toast: bread, and patience
+Page 19. lemonade: lemons, water, sugar, lots of ice
+Page 20. rice: one cup of rice, two cups of water, a lid
+Page 21. banana bread: three old bananas, flour, sugar, an egg
+Page 22. scrambled eggs: eggs, a fork, a low flame
+Page 23. popcorn: corn, a pot with a lid, a shake now and then
+Page 24. pancakes: flour, milk, one egg, a pinch of salt
+Page 25. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 26. toast: bread, and patience
+Page 27. lemonade: lemons, water, sugar, lots of ice
+Page 28. rice: one cup of rice, two cups of water, a lid
+Page 29. banana bread: three old bananas, flour, sugar, an egg
+Page 30. scrambled eggs: eggs, a fork, a low flame
+Page 31. popcorn: corn, a pot with a lid, a shake now and then
+Page 32. pancakes: flour, milk, one egg, a pinch of salt
+Page 33. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 34. toast: bread, and patience
+Page 35. lemonade: lemons, water, sugar, lots of ice
+Page 36. rice: one cup of rice, two cups of water, a lid
+Page 37. banana bread: three old bananas, flour, sugar, an egg
+Page 38. scrambled eggs: eggs, a fork, a low flame
+Page 39. popcorn: corn, a pot with a lid, a shake now and then
+Page 40. pancakes: flour, milk, one egg, a pinch of salt
+Page 41. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 42. toast: bread, and patience
+Page 43. lemonade: lemons, water, sugar, lots of ice
+Page 44. rice: one cup of rice, two cups of water, a lid
+Page 45. banana bread: three old bananas, flour, sugar, an egg
+Page 46. scrambled eggs: eggs, a fork, a low flame
+Page 47. popcorn: corn, a pot with a lid, a shake now and then
+Page 48. pancakes: flour, milk, one egg, a pinch of salt
+Page 49. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 50. toast: bread, and patience
+Page 51. lemonade: lemons, water, sugar, lots of ice
+Page 52. rice: one cup of rice, two cups of water, a lid
+Page 53. banana bread: three old bananas, flour, sugar, an egg
+Page 54. scrambled eggs: eggs, a fork, a low flame
+Page 55. popcorn: corn, a pot with a lid, a shake now and then
+Page 56. pancakes: flour, milk, one egg, a pinch of salt
+Page 57. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 58. toast: bread, and patience
+Page 59. lemonade: lemons, water, sugar, lots of ice
+Page 60. rice: one cup of rice, two cups of water, a lid
+Page 61. banana bread: three old bananas, flour, sugar, an egg
+Page 62. scrambled eggs: eggs, a fork, a low flame
+Page 63. popcorn: corn, a pot with a lid, a shake now and then
+Page 64. pancakes: flour, milk, one egg, a pinch of salt
+Page 65. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 66. toast: bread, and patience
+Page 67. lemonade: lemons, water, sugar, lots of ice
+Page 68. rice: one cup of rice, two cups of water, a lid
+Page 69. banana bread: three old bananas, flour, sugar, an egg
+Page 70. scrambled eggs: eggs, a fork, a low flame
+Page 71. popcorn: corn, a pot with a lid, a shake now and then
+Page 72. pancakes: flour, milk, one egg, a pinch of salt
+Page 73. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 74. toast: bread, and patience
+Page 75. lemonade: lemons, water, sugar, lots of ice
+Page 76. rice: one cup of rice, two cups of water, a lid
+Page 77. banana bread: three old bananas, flour, sugar, an egg
+Page 78. scrambled eggs: eggs, a fork, a low flame
+Page 79. popcorn: corn, a pot with a lid, a shake now and then
+Page 80. pancakes: flour, milk, one egg, a pinch of salt
+Page 81. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 82. toast: bread, and patience
+Page 83. lemonade: lemons, water, sugar, lots of ice
+Page 84. rice: one cup of rice, two cups of water, a lid
+Page 85. banana bread: three old bananas, flour, sugar, an egg
+Page 86. scrambled eggs: eggs, a fork, a low flame
+Page 87. popcorn: corn, a pot with a lid, a shake now and then
+Page 88. pancakes: flour, milk, one egg, a pinch of salt
+Page 89. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 90. toast: bread, and patience
+Page 91. lemonade: lemons, water, sugar, lots of ice
+Page 92. rice: one cup of rice, two cups of water, a lid
+Page 93. banana bread: three old bananas, flour, sugar, an egg
+Page 94. scrambled eggs: eggs, a fork, a low flame
+Page 95. popcorn: corn, a pot with a lid, a shake now and then
+Page 96. pancakes: flour, milk, one egg, a pinch of salt
+Page 97. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 98. toast: bread, and patience
+Page 99. lemonade: lemons, water, sugar, lots of ice
+Page 100. rice: one cup of rice, two cups of water, a lid
+Page 101. banana bread: three old bananas, flour, sugar, an egg
+Page 102. scrambled eggs: eggs, a fork, a low flame
+Page 103. popcorn: corn, a pot with a lid, a shake now and then
+Page 104. pancakes: flour, milk, one egg, a pinch of salt
+Page 105. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 106. toast: bread, and patience
+Page 107. lemonade: lemons, water, sugar, lots of ice
+Page 108. rice: one cup of rice, two cups of water, a lid
+Page 109. banana bread: three old bananas, flour, sugar, an egg
+Page 110. scrambled eggs: eggs, a fork, a low flame
+Page 111. popcorn: corn, a pot with a lid, a shake now and then
+Page 112. pancakes: flour, milk, one egg, a pinch of salt
+Page 113. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 114. toast: bread, and patience
+Page 115. lemonade: lemons, water, sugar, lots of ice
+Page 116. rice: one cup of rice, two cups of water, a lid
+Page 117. banana bread: three old bananas, flour, sugar, an egg
+Page 118. scrambled eggs: eggs, a fork, a low flame
+Page 119. popcorn: corn, a pot with a lid, a shake now and then
+Page 120. pancakes: flour, milk, one egg, a pinch of salt
+Page 121. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 122. toast: bread, and patience
+Page 123. lemonade: lemons, water, sugar, lots of ice
+Page 124. rice: one cup of rice, two cups of water, a lid
+Page 125. banana bread: three old bananas, flour, sugar, an egg
+Page 126. scrambled eggs: eggs, a fork, a low flame
+Page 127. popcorn: corn, a pot with a lid, a shake now and then
+Page 128. pancakes: flour, milk, one egg, a pinch of salt
+Page 129. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 130. toast: bread, and patience
+Page 131. lemonade: lemons, water, sugar, lots of ice
+Page 132. rice: one cup of rice, two cups of water, a lid
+Page 133. banana bread: three old bananas, flour, sugar, an egg
+Page 134. scrambled eggs: eggs, a fork, a low flame
+Page 135. popcorn: corn, a pot with a lid, a shake now and then
+Page 136. pancakes: flour, milk, one egg, a pinch of salt
+Page 137. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 138. toast: bread, and patience
+Page 139. lemonade: lemons, water, sugar, lots of ice
+Page 140. rice: one cup of rice, two cups of water, a lid
+Page 141. banana bread: three old bananas, flour, sugar, an egg
+Page 142. scrambled eggs: eggs, a fork, a low flame
+Page 143. popcorn: corn, a pot with a lid, a shake now and then
+Page 144. pancakes: flour, milk, one egg, a pinch of salt
+Page 145. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 146. toast: bread, and patience
+Page 147. lemonade: lemons, water, sugar, lots of ice
+Page 148. rice: one cup of rice, two cups of water, a lid
+Page 149. banana bread: three old bananas, flour, sugar, an egg
+Page 150. scrambled eggs: eggs, a fork, a low flame
+Page 151. popcorn: corn, a pot with a lid, a shake now and then
+Page 152. pancakes: flour, milk, one egg, a pinch of salt
+Page 153. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 154. toast: bread, and patience
+Page 155. lemonade: lemons, water, sugar, lots of ice
+Page 156. rice: one cup of rice, two cups of water, a lid
+Page 157. banana bread: three old bananas, flour, sugar, an egg
+Page 158. scrambled eggs: eggs, a fork, a low flame
+Page 159. popcorn: corn, a pot with a lid, a shake now and then
+Page 160. pancakes: flour, milk, one egg, a pinch of salt
+Page 161. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 162. toast: bread, and patience
+Page 163. lemonade: lemons, water, sugar, lots of ice
+Page 164. rice: one cup of rice, two cups of water, a lid
+Page 165. banana bread: three old bananas, flour, sugar, an egg
+Page 166. scrambled eggs: eggs, a fork, a low flame
+Page 167. popcorn: corn, a pot with a lid, a shake now and then
+Page 168. pancakes: flour, milk, one egg, a pinch of salt
+Page 169. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 170. toast: bread, and patience
+Page 171. lemonade: lemons, water, sugar, lots of ice
+Page 172. rice: one cup of rice, two cups of water, a lid
+Page 173. banana bread: three old bananas, flour, sugar, an egg
+Page 174. scrambled eggs: eggs, a fork, a low flame
+Page 175. popcorn: corn, a pot with a lid, a shake now and then
+Page 176. pancakes: flour, milk, one egg, a pinch of salt
+Page 177. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 178. toast: bread, and patience
+Page 179. lemonade: lemons, water, sugar, lots of ice
+Page 180. rice: one cup of rice, two cups of water, a lid
+Page 181. banana bread: three old bananas, flour, sugar, an egg
+Page 182. scrambled eggs: eggs, a fork, a low flame
+Page 183. popcorn: corn, a pot with a lid, a shake now and then
+Page 184. pancakes: flour, milk, one egg, a pinch of salt
+Page 185. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 186. toast: bread, and patience
+Page 187. lemonade: lemons, water, sugar, lots of ice
+Page 188. rice: one cup of rice, two cups of water, a lid
+Page 189. banana bread: three old bananas, flour, sugar, an egg
+Page 190. scrambled eggs: eggs, a fork, a low flame
+Page 191. popcorn: corn, a pot with a lid, a shake now and then
+Page 192. pancakes: flour, milk, one egg, a pinch of salt
+Page 193. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 194. toast: bread, and patience
+Page 195. lemonade: lemons, water, sugar, lots of ice
+Page 196. rice: one cup of rice, two cups of water, a lid
+Page 197. banana bread: three old bananas, flour, sugar, an egg
+Page 198. scrambled eggs: eggs, a fork, a low flame
+Page 199. popcorn: corn, a pot with a lid, a shake now and then
+Page 200. pancakes: flour, milk, one egg, a pinch of salt
+Page 201. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 202. toast: bread, and patience
+Page 203. lemonade: lemons, water, sugar, lots of ice
+Page 204. rice: one cup of rice, two cups of water, a lid
+Page 205. banana bread: three old bananas, flour, sugar, an egg
+Page 206. scrambled eggs: eggs, a fork, a low flame
+Page 207. popcorn: corn, a pot with a lid, a shake now and then
+Page 208. pancakes: flour, milk, one egg, a pinch of salt
+Page 209. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 210. toast: bread, and patience
+Page 211. lemonade: lemons, water, sugar, lots of ice
+Page 212. rice: one cup of rice, two cups of water, a lid
+Page 213. banana bread: three old bananas, flour, sugar, an egg
+Note to self: I put my pencil in the attic, in the box: crayon
+Page 214. scrambled eggs: eggs, a fork, a low flame
+Page 215. popcorn: corn, a pot with a lid, a shake now and then
+Page 216. pancakes: flour, milk, one egg, a pinch of salt
+Page 217. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 218. toast: bread, and patience
+Page 219. lemonade: lemons, water, sugar, lots of ice
+Page 220. rice: one cup of rice, two cups of water, a lid
+Page 221. banana bread: three old bananas, flour, sugar, an egg
+Page 222. scrambled eggs: eggs, a fork, a low flame
+Page 223. popcorn: corn, a pot with a lid, a shake now and then
+Page 224. pancakes: flour, milk, one egg, a pinch of salt
+Page 225. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 226. toast: bread, and patience
+Page 227. lemonade: lemons, water, sugar, lots of ice
+Page 228. rice: one cup of rice, two cups of water, a lid
+Page 229. banana bread: three old bananas, flour, sugar, an egg
+Page 230. scrambled eggs: eggs, a fork, a low flame
+Page 231. popcorn: corn, a pot with a lid, a shake now and then
+Page 232. pancakes: flour, milk, one egg, a pinch of salt
+Page 233. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 234. toast: bread, and patience
+Page 235. lemonade: lemons, water, sugar, lots of ice
+Page 236. rice: one cup of rice, two cups of water, a lid
+Page 237. banana bread: three old bananas, flour, sugar, an egg
+Page 238. scrambled eggs: eggs, a fork, a low flame
+Page 239. popcorn: corn, a pot with a lid, a shake now and then
+Page 240. pancakes: flour, milk, one egg, a pinch of salt
+Page 241. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 242. toast: bread, and patience
+Page 243. lemonade: lemons, water, sugar, lots of ice
+Page 244. rice: one cup of rice, two cups of water, a lid
+Page 245. banana bread: three old bananas, flour, sugar, an egg
+Page 246. scrambled eggs: eggs, a fork, a low flame
+Page 247. popcorn: corn, a pot with a lid, a shake now and then
+Page 248. pancakes: flour, milk, one egg, a pinch of salt
+Page 249. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 250. toast: bread, and patience
+Page 251. lemonade: lemons, water, sugar, lots of ice
+Page 252. rice: one cup of rice, two cups of water, a lid
+Page 253. banana bread: three old bananas, flour, sugar, an egg
+Page 254. scrambled eggs: eggs, a fork, a low flame
+Page 255. popcorn: corn, a pot with a lid, a shake now and then
+Page 256. pancakes: flour, milk, one egg, a pinch of salt
+Page 257. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 258. toast: bread, and patience
+Page 259. lemonade: lemons, water, sugar, lots of ice
+Page 260. rice: one cup of rice, two cups of water, a lid
+Page 261. banana bread: three old bananas, flour, sugar, an egg
+Page 262. scrambled eggs: eggs, a fork, a low flame
+Page 263. popcorn: corn, a pot with a lid, a shake now and then
+Page 264. pancakes: flour, milk, one egg, a pinch of salt
+Page 265. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 266. toast: bread, and patience
+Page 267. lemonade: lemons, water, sugar, lots of ice
+Page 268. rice: one cup of rice, two cups of water, a lid
+Page 269. banana bread: three old bananas, flour, sugar, an egg
+Page 270. scrambled eggs: eggs, a fork, a low flame
+Page 271. popcorn: corn, a pot with a lid, a shake now and then
+Page 272. pancakes: flour, milk, one egg, a pinch of salt
+Page 273. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 274. toast: bread, and patience
+Page 275. lemonade: lemons, water, sugar, lots of ice
+Page 276. rice: one cup of rice, two cups of water, a lid
+Page 277. banana bread: three old bananas, flour, sugar, an egg
+Page 278. scrambled eggs: eggs, a fork, a low flame
+Page 279. popcorn: corn, a pot with a lid, a shake now and then
+Page 280. pancakes: flour, milk, one egg, a pinch of salt
+Page 281. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 282. toast: bread, and patience
+Page 283. lemonade: lemons, water, sugar, lots of ice
+Page 284. rice: one cup of rice, two cups of water, a lid
+Page 285. banana bread: three old bananas, flour, sugar, an egg
+Page 286. scrambled eggs: eggs, a fork, a low flame
+Page 287. popcorn: corn, a pot with a lid, a shake now and then
+Page 288. pancakes: flour, milk, one egg, a pinch of salt
+Page 289. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 290. toast: bread, and patience
+Page 291. lemonade: lemons, water, sugar, lots of ice
+Page 292. rice: one cup of rice, two cups of water, a lid
+Page 293. banana bread: three old bananas, flour, sugar, an egg
+Page 294. scrambled eggs: eggs, a fork, a low flame
+Page 295. popcorn: corn, a pot with a lid, a shake now and then
+Page 296. pancakes: flour, milk, one egg, a pinch of salt
+Page 297. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 298. toast: bread, and patience
+Page 299. lemonade: lemons, water, sugar, lots of ice
+Page 300. rice: one cup of rice, two cups of water, a lid
+Page 301. banana bread: three old bananas, flour, sugar, an egg
+Page 302. scrambled eggs: eggs, a fork, a low flame
+Page 303. popcorn: corn, a pot with a lid, a shake now and then
+Page 304. pancakes: flour, milk, one egg, a pinch of salt
+Page 305. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 306. toast: bread, and patience
+Page 307. lemonade: lemons, water, sugar, lots of ice
+Page 308. rice: one cup of rice, two cups of water, a lid
+Page 309. banana bread: three old bananas, flour, sugar, an egg
+Page 310. scrambled eggs: eggs, a fork, a low flame
+Page 311. popcorn: corn, a pot with a lid, a shake now and then
+Page 312. pancakes: flour, milk, one egg, a pinch of salt
+Page 313. tomato soup: tomatoes from the garden, an onion, a little butter
+Page 314. toast: bread, and patience
+Page 315. lemonade: lemons, water, sugar, lots of ice
+Page 316. rice: one cup of rice, two cups of water, a lid
+Page 317. banana bread: three old bananas, flour, sugar, an egg
+Page 318. scrambled eggs: eggs, a fork, a low flame
+Page 319. popcorn: corn, a pot with a lid, a shake now and then
+Page 320. pancakes: flour, milk, one egg, a pinch of salt

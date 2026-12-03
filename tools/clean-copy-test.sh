@@ -15,6 +15,7 @@ python3 hello.py | grep -q "Hello, Sam! (greeting 2 of 2)" && echo "start: chang
 err=$(python3 oops.py 2>&1 >/dev/null || true)
 [[ "$err" == *'line 14, in <module>'* && "$err" == *"NameError: name 'nmae' is not defined"* ]] || { echo "FAIL: oops.py didn't fail as intended: $err"; exit 1; }
 sed 's/nmae/NAME/' oops.py > oops-fixed.py; python3 oops-fixed.py | grep -q "All done, friend." && echo "start: oops.py fails with a NameError on line 14, and the fix works"; cd ..
+echo "== hunt"; (cd hunt && sh tests/run.sh) | tail -2
 echo "== svg"; python3 tools/check-svg.py svg/*.svg
 for f in svg/*.svg; do rsvg-convert "$f" -o "${f%.svg}.png"; done; echo "svg: all render"
 echo "== sound"; grep -q 'createOscillator' sound/tone.html && echo "sound: tone.html present (click-test in a browser by hand)"

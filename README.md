@@ -5,6 +5,7 @@ Small files to start from, one folder per class. Each file is short enough to re
 | Folder | Class | What you start with |
 |---|---|---|
 | `start/` | First Steps | Never used a terminal? Open one, move between folders, change a setting in a script, run it, and read an error you made on purpose |
+| `hunt/` | Make a Terminal Treasure Hunt | Play a treasure hunt where rooms are folders, search with grep and find, then build your own hunt and write its check first |
 | `svg/` | Shapes That Remember | Pictures written as directions: a circle, a breathing circle, a mug, a pumpkin |
 | `sound/` | Sound Is Numbers Too | A web page with one button that plays a note |
 | `move/` | Make It Move | A script that draws 60 pages of a flipbook, then two commands that make it a video |

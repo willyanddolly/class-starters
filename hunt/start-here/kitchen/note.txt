@@ -1,0 +1,3 @@
+I wrote down where I put the pencil, somewhere in the cookbook.
+It's a long book. You don't have to read every page:
+grep can search a file for a word. Search the cookbook for the word box.

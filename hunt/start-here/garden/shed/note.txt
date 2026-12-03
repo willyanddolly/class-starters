@@ -1,0 +1,1 @@
+A rake and a watering can. To get back, type cd .. twice.
