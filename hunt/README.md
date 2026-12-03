@@ -74,6 +74,6 @@ Zip the `build-your-own` folder and send it. When someone sends you a hunt, open
 
 ## Other ways to do this
 - **Other shells:** bash, zsh (Mac's default), fish, and PowerShell on Windows all have their own way of doing `ls`, `cd`, `grep` and `find`. The scripts here are written for plain `sh`, which bash and zsh both run.
-- **Other places to practice, free:** OverTheWire's Bandit (a beginner game on a real server), bashcrawl (a dungeon where rooms are folders), Command Line Murders (a mystery in plain files), and Terminus (a text adventure from MIT). Links are in the class description.
+- **Other places to practice, free:** OverTheWire's Bandit (a beginner game you play over SSH), bashcrawl (a dungeon where rooms are folders), Command Line Murders (a mystery in plain files), and Terminus (a text adventure from MIT). Links are in the class description.
 
 If you already have a way of making things that works for you, keep it.
