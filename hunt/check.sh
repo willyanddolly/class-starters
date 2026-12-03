@@ -20,6 +20,22 @@ if [ ! -d "$HERE/start-here" ]; then
   exit 1
 fi
 
+# something in the cup that isn't the pencil's name (a mv to a room that didn't exist renames the file)
+for f in "$HERE"/start-here/pencil-cup/*; do
+  if [ -f "$f" ] && [ "$(basename "$f")" != "README.txt" ]; then
+    echo "Not yet: there's something in the pencil cup, but it isn't called pencil.txt."
+    echo "Hint: ls pencil-cup shows its name. mv can give it the right one."
+    exit 1
+  fi
+done
+
+# the pencil has left its box, but it isn't in the cup
+if [ ! -f "$HERE/start-here/attic/box-crayon/pencil.txt" ]; then
+  echo "Not yet: the pencil has moved, but it isn't in the pencil cup yet."
+  echo "Hint: the pencil cup is in start-here. ls shows what's in a room."
+  exit 1
+fi
+
 echo "Not yet: the pencil isn't back in the pencil cup."
 echo "Hint: the note in the kitchen says where to look."
 exit 1

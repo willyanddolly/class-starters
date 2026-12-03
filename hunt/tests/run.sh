@@ -120,6 +120,35 @@ run_tests() {
   fi
   rm -rf "$t"
 
+  # T10 hints fit the state (W&D Q1613, after the play-terminal blind test): a renamed pencil, a wrong name in the cup, untouched
+  t=$(fresh)
+  $SH "$t/hunt/reset.sh" >/dev/null 2>&1
+  u=$($SH "$t/hunt/check.sh" 2>&1)
+  (cd "$t/hunt/start-here/attic/box-crayon" && mv pencil.txt pencil-cup) >/dev/null 2>&1
+  m=$($SH "$t/hunt/check.sh" 2>&1)
+  (cd "$t/hunt/start-here/attic/box-crayon" && mv pencil-cup ../../pencil-cup/) >/dev/null 2>&1
+  w=$($SH "$t/hunt/check.sh" 2>&1); wrc=$?
+  if echo "$u" | grep -q "note in the kitchen" && echo "$m" | grep -q "the pencil has moved" && ! echo "$m" | grep -q "kitchen" \
+     && [ $wrc -eq 1 ] && echo "$w" | grep -q "isn't called pencil.txt" && echo "$w" | grep -q "ls pencil-cup"; then
+    ok "T10 the check's hint fits the state (untouched, moved, wrong name in the cup)"
+  else
+    bad "T10 hints: untouched [$u] moved [$m] wrong name [$w]"
+  fi
+  rm -rf "$t"
+
+  # T11 the crayon box's note teaches mv into a room (with a /), and the command it shows really solves the hunt
+  t=$(fresh)
+  $SH "$t/hunt/reset.sh" >/dev/null 2>&1
+  note="$t/hunt/start-here/attic/box-crayon/note.txt"
+  cmd=$(grep -E "^ *mv pencil.txt [./]+pencil-cup/$" "$note" 2>/dev/null | sed 's/^ *//')
+  (cd "$t/hunt/start-here/attic/box-crayon" && $SH -c "$cmd") >/dev/null 2>&1
+  if [ -n "$cmd" ] && grep -q "\.\." "$note" && $SH "$t/hunt/check.sh" >/dev/null 2>&1; then
+    ok "T11 the crayon box's note shows how to mv the pencil, and it works ($cmd)"
+  else
+    bad "T11 the crayon box's note: [$cmd]"
+  fi
+  rm -rf "$t"
+
   # T8 template: the build-your-own check fails on the empty template and passes on a built sample
   t=$(fresh)
   b="$t/hunt/build-your-own"

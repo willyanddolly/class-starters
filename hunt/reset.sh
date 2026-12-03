@@ -66,6 +66,12 @@ for b in button feather marble ribbon teacup; do
 done
 mkdir start-here/attic/box-crayon
 echo "A yellow pencil, a little chewed at one end. Found it!" > start-here/attic/box-crayon/pencil.txt
+cat > start-here/attic/box-crayon/note.txt <<'END'
+Found it? The pencil goes back in the pencil cup, in start-here.
+mv moves a file. End the room's name with / to move it into that room:
+  mv pencil.txt ../../pencil-cup/
+.. is one room up, so ../.. is two rooms up: the attic, then start-here.
+END
 
 echo "Just tomatoes out here. The pencil isn't in the garden." > start-here/garden/note.txt
 echo "A rake and a watering can. To get back, type cd .. twice." > start-here/garden/shed/note.txt
