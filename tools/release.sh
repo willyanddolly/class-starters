@@ -62,6 +62,14 @@ if [ -f "$KEY" ] && command -v minisign >/dev/null; then
 else
   echo "Not signed: no minisign or no key at $KEY (set MINISIGN_KEY). Signed releases are the ones we publish."
 fi
-( cd dist && sha256sum "$NAME.zip" $( [ -f "$NAME.zip.minisig" ] && echo "$NAME.zip.minisig") > SHA256SUMS )
+# a second seal with the post-quantum key (minisign 2), next to the first one, never in place of it
+KEY2="${MINISIGN2_KEY:-$HOME/.minisign/makenotmolt2.key}"
+if [ -f "$KEY2" ] && [ -f minisign2.pub ] && command -v minisign2 >/dev/null; then
+  minisign2 -S -m "dist/$NAME.zip" -s "$KEY2" -t "$NAME"
+  minisign2 -V -m "dist/$NAME.zip" -p minisign2.pub
+else
+  echo "No second seal: no minisign2, minisign2.pub or key at $KEY2 (set MINISIGN2_KEY). The first seal is enough to publish."
+fi
+( cd dist && sha256sum "$NAME.zip" $( [ -f "$NAME.zip.minisig" ] && echo "$NAME.zip.minisig") $( [ -f "$NAME.zip.minisig2" ] && echo "$NAME.zip.minisig2") > SHA256SUMS )
 echo "Built in dist/:"; ls dist; cat dist/SHA256SUMS
 echo "Next, when you're ready:  git tag -a v$V -m \"v$V\"  and add the CHANGELOG notes to the release."
