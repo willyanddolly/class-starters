@@ -20,8 +20,9 @@ These are plain shell scripts. They only read and change files inside this folde
 **No terminal set up yet?** Open `play/play.html` in your browser (double-click it). It's the same hunt in a practice terminal that knows a few commands. When you're ready, play the real one here.
 
 **Open a terminal in this folder:**
-- **Linux:** right-click the `hunt` folder and choose "Open in Terminal" (the words differ a little from desktop to desktop).
+- **Linux:** open a terminal (Super + Enter on Omarchy; Ctrl + Alt + T on many others, like Ubuntu). Type `cd` and a space, drag the `hunt` folder onto the terminal window, and press Enter. Or right-click the folder and choose "Open in Terminal", if your desktop has it.
 - **Mac:** open Terminal (in Applications, Utilities), type `cd` and a space, drag the `hunt` folder onto the Terminal window, and press Enter.
+- **No dragging?** Type the folder's path instead, for example `cd ~/Downloads/class-starters/hunt` (yours may be somewhere else).
 - **Windows:** install Git for Windows (free; it comes with Git Bash), right-click the `hunt` folder and choose "Open Git Bash here" (on Windows 11 it's under "Show more options"; some versions say "Git Bash Here"). WSL works too. Either way, the commands here work the same as on Linux and Mac. Plain PowerShell or Command Prompt won't: they don't have `grep`, `head` or `sh`.
 
 **A typo?** The terminal says "No such file or directory". Check the spelling: capital letters count too. The Tab key finishes a name for you.
