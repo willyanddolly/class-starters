@@ -5,6 +5,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 V="${1:?usage: tools/release.sh VERSION (e.g. 1.0.0)}"
 if [ -n "$(git status --porcelain)" ]; then echo "Commit or stash your changes first."; exit 1; fi
+# one version everywhere: every skill says the version being released, and the changelog has a section for it
+for f in */.agents/skills/*/SKILL.md */.claude/skills/*/SKILL.md; do
+  grep -qx "  version: \"$V\"" "$f" || { echo "Stopped: $f doesn't say version \"$V\" (metadata: version). Change it in .agents/skills, run python3 tools/sync-skills.py, commit, and try again."; exit 1; }
+done
+grep -q "^## $V" CHANGELOG.md || { echo "Stopped: CHANGELOG.md has no section for $V."; exit 1; }
 mkdir -p dist
 NAME="class-starters-$V"
 rm -f "dist/$NAME.zip" "dist/$NAME.zip.minisig" dist/SHA256SUMS
