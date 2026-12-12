@@ -104,7 +104,7 @@ run_tests() {
 
   # T6 care: no sudo, downloads, eval, or paths outside the hunt in any kit script
   t=$(fresh)
-  hits=$(cd "$t/hunt" && find . -name "*.sh" -exec grep -nE "sudo|curl|wget|\beval\b|rm -rf /|nc |ssh |/home/|/Users/|~/" {} + 2>/dev/null)
+  hits=$(cd "$t/hunt" && find . -name "*.sh" -exec grep -nE "sudo|curl|wget|\beval\b|rm -rf /|nc |ssh |/hom[e]/|/User[s]/|~/" {} + 2>/dev/null)
   nsh=$(cd "$t/hunt" && find . -name "*.sh" | wc -l)
   if [ "$nsh" -ge 3 ] && [ -z "$hits" ]; then ok "T6 no sudo, downloads, eval or outside paths in $nsh scripts"; else bad "T6 care ($nsh scripts): $hits"; fi
   rm -rf "$t"
