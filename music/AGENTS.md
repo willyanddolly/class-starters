@@ -2,7 +2,8 @@
 
 Read `../AGENTS.md` first.
 
-## Skills (one per step, in `skills/`)
+## Skills (one per step, in `.agents/skills/`)
+Helpers find them by themselves: `.agents/skills/` (Codex, Gemini CLI, OpenCode, Copilot, Cursor, Pi) and `.claude/skills/` (Claude Code, the same files). Folders that start with a dot are hidden: in a terminal `ls -a`, in a file manager Ctrl+H (Linux) or Cmd+Shift+. (Mac). Change a skill in `.agents/skills/`, then run `python3 ../tools/sync-skills.py` so both copies match.
 `listen-first` · `write-the-score` · `sound-effects` · `keep-it-the-same` · `check-the-sound` · `into-your-video`. Each is a short SKILL.md any helper can read; the walk-through below is the same steps in order.
 
 ## Walk-through

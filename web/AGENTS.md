@@ -10,7 +10,8 @@ Read `../AGENTS.md` first, if it's there. If this folder came on its own, these 
 - **SVG from outside is a program until checked.** Run `python3 check-svg.py FILE` on any SVG they didn't draw themselves, every time; it's one layer of care, not a promise.
 - **Their work is theirs.** Never redraw something they made unless they ask.
 
-## Skills (one per step, in `skills/`)
+## Skills (one per step, in `.agents/skills/`)
+Helpers find them by themselves: `.agents/skills/` (Codex, Gemini CLI, OpenCode, Copilot, Cursor, Pi) and `.claude/skills/` (Claude Code, the same files). Folders that start with a dot are hidden: in a terminal `ls -a`, in a file manager Ctrl+H (Linux) or Cmd+Shift+. (Mac). Change a skill in `.agents/skills/`, then run `python3 ../tools/sync-skills.py` so both copies match.
 `first-capture` · `your-character` · `ease-the-move` · `land-on-the-beat` · `check-the-page` · `into-your-video`. Each is a short SKILL.md any helper can read; the walk-through below is the same steps in order.
 
 ## Walk-through

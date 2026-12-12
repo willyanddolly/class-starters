@@ -9,7 +9,8 @@ Read `../AGENTS.md` first, if it's there. If this folder came on its own, these 
 - **Their work is theirs.** Never redraw something they made unless they ask.
 This folder is part two of the web class (`../web/`): it uses that folder's Python setup.
 
-## Skills (one per step, in `skills/`)
+## Skills (one per step, in `.agents/skills/`)
+Helpers find them by themselves: `.agents/skills/` (Codex, Gemini CLI, OpenCode, Copilot, Cursor, Pi) and `.claude/skills/` (Claude Code, the same files). Folders that start with a dot are hidden: in a terminal `ls -a`, in a file manager Ctrl+H (Linux) or Cmd+Shift+. (Mac). Change a skill in `.agents/skills/`, then run `python3 ../tools/sync-skills.py` so both copies match.
 `first-stage` · `your-drawing-on-stage` · `bring-it-to-life` · `flat-to-stage` · `check-the-stage` · `into-your-video`. Each is a short SKILL.md any helper can read; the walk-through below is the same steps in order.
 
 ## Walk-through

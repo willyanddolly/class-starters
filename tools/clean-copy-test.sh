@@ -93,6 +93,18 @@ if command -v blender >/dev/null || [[ -n "${BLENDER:-}" ]]; then
   python3 render.py --preview --still 2 >/dev/null && test -f out/still.png && echo "pencil: one preview still"
   python3 render.py --preview --look clean --still 2 >/dev/null && test -f out/clean.png && echo "pencil: the clean world (Two Worlds)"
 else echo "pencil: blender not found, renders skipped"; fi; cd ..
+echo "== skills (helpers find them by themselves: .agents/skills, and the same files in .claude/skills for Claude Code)"
+for d in music web 3d flat3d; do
+  test -d "$d/.agents/skills" && test -d "$d/.claude/skills" || { echo "FAIL: $d has no .agents/skills or .claude/skills"; exit 1; }
+  diff -r "$d/.agents/skills" "$d/.claude/skills" >/dev/null || { echo "FAIL: $d/.claude/skills differs from $d/.agents/skills (run python3 tools/sync-skills.py)"; exit 1; }
+  test ! -e "$d/skills" || { echo "FAIL: $d/skills is back; the skills live in $d/.agents/skills"; exit 1; }
+  for f in "$d"/.agents/skills/*/SKILL.md; do
+    n=$(basename "$(dirname "$f")")
+    head -1 "$f" | grep -qx -- "---" && grep -qx "name: $n" "$f" && grep -q "^description: ." "$f" && grep -qx "license: MIT" "$f" \
+      || { echo "FAIL: $f needs frontmatter with name: $n, a description and license: MIT"; exit 1; }
+  done
+done
+echo "skills: $(ls -d */.agents/skills/*/ | wc -l) skills, each with name, description and license; .claude/skills matches in every folder"
 echo "== copies that let a folder stand alone"
 for d in svg act2 punch web 3d flat3d blender; do cmp -s tools/check-svg.py $d/check-svg.py || { echo "FAIL: $d/check-svg.py differs from tools/check-svg.py"; exit 1; }; done
 cmp -s svg/yours.svg flat3d/yours.svg && cmp -s act2/doodlebug.svg blender/doodlebug.svg && cmp -s act2/doodlebug.svg 3d/doodlebug.svg && cmp -s act2/ghost.svg 3d/ghost.svg && cmp -s act2/ghost.svg blender/ghost.svg && cmp -s act/pumpkin.svg blender/pumpkin.svg || { echo "FAIL: a copied drawing differs from its original"; exit 1; }
