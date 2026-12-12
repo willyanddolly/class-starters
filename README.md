@@ -31,19 +31,26 @@ A `git/` folder comes later, with the Save Points class.
 
 If you work with an AI helper, point it at `AGENTS.md` first. It tells the helper to go one step at a time and to ask before assuming.
 
-## Check your download
-If you got the kit as a zip from a release, check it arrived exactly as we made it. Put the zip and `SHA256SUMS` in one folder and run:
-```
-sha256sum -c SHA256SUMS
-```
-`OK` means it arrived whole. That catches a broken download, but the checksum comes from the same place as the zip.
-To check the zip is really ours, check its signature too, with [minisign](https://jedisct1.github.io/minisign/). Get our
-public key from a second place, not from inside the zip: the About page at https://makenotmolt.com/about/#key or this
-repo's `minisign.pub` on GitHub. Put the zip and its `.minisig` file in one folder and run:
+## Check your download (optional)
+You don't need this to use the kit. It's a one-minute way to be sure the zip arrived exactly as we made it.
+
+**The fingerprint (the checksum).** A long code made from every byte of the file: if anything in the zip changed, even one letter, the code changes. Put the zip and `SHA256SUMS` in one folder, then:
+- Linux: `sha256sum -c SHA256SUMS`
+- Mac: `shasum -a 256 -c SHA256SUMS`
+- Windows (PowerShell): `Get-FileHash class-starters-1.0.0.zip`, then compare the code it prints with the one in `SHA256SUMS` (capital or small letters, it's the same code)
+
+`OK` (or the same code) means it arrived whole. The fingerprint comes from the same place as the zip, so it catches a broken download; the seal below shows it's ours.
+
+**The seal (the signature).** Shows the zip came from us: only we can make it, and anyone can check it. You need [minisign](https://jedisct1.github.io/minisign/) (free, for Linux, Mac and Windows) and our public key from a second place, not from inside the zip: the About page at https://makenotmolt.com/about/#key, or this repo's `minisign.pub` on GitHub. Put the zip and its `.minisig` file in one folder and run:
 ```
 minisign -Vm class-starters-1.0.0.zip -P RWTNyI5hQHua/+/adma7SEFhczD4c0Fg1IKRJY6QsP1uiH8p4VpAAO5M
 ```
-`Signature and comment signature verified` means it's the file we signed. Anything else: don't use it, and tell us.
+`Signature and comment signature verified` means it's the file we signed.
+
+**If something doesn't match,** don't worry: download it again. Still different? Don't use that copy, and tell us.
+
+**Or ask your helper:** "Check this download for me: compare its SHA-256 with the one in SHA256SUMS, then check its minisign signature with the key on makenotmolt.com/about. Explain each step before you run it."
+
 That's care, not a guarantee: you're in charge of your own computer, so check what you paste, only run files you trust, and keep your system updated.
 
 ## Make it count
