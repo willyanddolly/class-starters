@@ -17,9 +17,14 @@ New to the terminal? Do `../start` (First Steps) first: it shows how to open a t
 
 These are plain shell scripts. They only read and change files inside this folder, nothing is downloaded, and they never ask for your password. A script is a program, so read it before you run it, these ones included.
 
-**On Windows**, use WSL or Git Bash (both free), so the commands here work the same as on Linux and Mac.
-
 **No terminal set up yet?** Open `play/play.html` in your browser (double-click it). It's the same hunt in a practice terminal that knows a few commands. When you're ready, play the real one here.
+
+**Open a terminal in this folder:**
+- **Linux:** right-click the `hunt` folder and choose "Open in Terminal" (the words differ a little from desktop to desktop).
+- **Mac:** open Terminal (in Applications, Utilities), type `cd` and a space, drag the `hunt` folder onto the Terminal window, and press Enter.
+- **Windows:** install Git for Windows (free; it comes with Git Bash), right-click the `hunt` folder and choose "Open Git Bash here" (on Windows 11 it's under "Show more options"; some versions say "Git Bash Here"). WSL works too. Either way, the commands here work the same as on Linux and Mac. Plain PowerShell or Command Prompt won't: they don't have `grep`, `head` or `sh`.
+
+**A typo?** The terminal says "No such file or directory". Check the spelling: capital letters count too. The Tab key finishes a name for you.
 
 ## 1. Play one
 Go into the hunt and look around:
@@ -63,8 +68,12 @@ cat README.txt
 ```
 You make the rooms with `mkdir`, write the clues in any editor (VSCodium, Kate, Geany, nano: all free) and hide a treasure. `cp` copies a file, `mv` moves or renames one.
 
+Save each clue as plain text, with a name like `clue.txt`, right inside its room's folder. Two things to watch for:
+- **Mac TextEdit** saves rich text at first. Choose Format, Make Plain Text before you save.
+- **Windows** can hide the end of a name, so `clue.txt` turns into `clue.txt.txt`. Type `ls` in the room to see the real name.
+
 ## 4. Write the check first
-Before you build any rooms, open `build-your-own/check.sh` and decide what "done" looks like: which file is the treasure, and which room it has to come back to. Run it:
+Before you build any rooms, open `build-your-own/check.sh` and decide what "done" looks like: which file is the treasure, and which room it has to come back to. If your treasure has another name, change it there. Run it:
 ```
 sh check.sh
 ```
@@ -73,7 +82,7 @@ It says "Not yet", because nothing's built. That's the point: now you know what 
 Programmers call this test-first: write the check, watch it say no, then build until it says yes.
 
 ## Sharing your hunt
-Zip the `build-your-own` folder and send it. When someone sends you a hunt, open its `check.sh` in an editor and read it before you run it. A check is a program. Read it like one. You're in charge of your own computer: only run files you trust.
+Zip the `build-your-own` folder and send it. When someone sends you a hunt, open its `check.sh` in an editor and read it before you run it. A check is a program. Read it like one. Words to look for: `rm` deletes, `curl` and `wget` download, `sudo` runs a command with full power over your computer (that's why it asks for your password). Our `reset.sh` has one `rm`: it clears `start-here` before it builds it fresh, and it never touches `build-your-own`. You're in charge of your own computer: only run files you trust.
 
 ## Other ways to do this
 - **Other shells:** bash, zsh (Mac's default), fish, and PowerShell on Windows all have their own way of doing `ls`, `cd`, `grep` and `find`. The scripts here are written for plain `sh`, which bash and zsh both run.
